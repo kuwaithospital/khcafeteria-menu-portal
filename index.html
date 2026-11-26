@@ -476,6 +476,43 @@
 .mm-ml button{cursor:pointer}
 .mm-ml .on{background:#EAF4FC;border-color:#8CC8F0;color:#1F5F98}
 @media (max-width:900px){.mm-fg{grid-template-columns:1fr 1fr}.mm-meals{grid-template-columns:1fr}}
+
+/* ordering times */
+.lux-panel .meal{flex-wrap:wrap;row-gap:3px}
+.lux-panel .meal .ot{flex-basis:100%;font-size:11px;font-weight:700;color:#8FE3C0;letter-spacing:.02em}
+.lux-panel .meal.closed:not(.active){opacity:.55}
+.lux-panel .meal.closed .ot{color:#B8BEE3;font-weight:600}
+.lux-panel .meal.active .ot{color:#0F5C3C}
+.lux-panel .meal.active.closed{background:linear-gradient(110deg,#C9D3DF,#E6EBF1);box-shadow:none}
+.lux-panel .meal.active.closed .ot{color:#4A5870}
+#menu.menu-closed .food{filter:grayscale(1);opacity:.5;pointer-events:none}
+.mc-banner{display:flex;align-items:center;gap:16px;background:#F3F5F8;border:1.5px solid #D5DCE6;border-radius:18px;padding:16px 20px;margin:0 0 22px}
+.mc-banner .ic{width:46px;height:46px;border-radius:14px;background:#fff;border:1px solid #D5DCE6;display:grid;place-items:center;font-size:22px;flex:none}
+.mc-banner b{display:block;font-size:17px;color:#212A5F}
+.mc-banner span{display:block;font-size:13.5px;color:#5B6B8C;margin-top:2px}
+.mc-banner .ar{font-family:'Tajawal',sans-serif;color:#7A8DA8}
+.ot-card{background:#fff;border:1px solid #E1ECF5;border-radius:20px;padding:16px 18px;margin-bottom:18px;box-shadow:0 10px 30px rgba(33,42,95,.05)}
+.ot-card h3{margin:0;font-size:17px;color:#212A5F}.ot-card .sub{margin:2px 0 12px;font-size:13px;color:#6F86A3}
+.ot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ot-m{border:1.5px solid #DCE9F4;border-radius:14px;padding:12px 14px;background:#F8FBFE}
+.ot-m .hd{display:flex;align-items:center;justify-content:space-between;font-weight:800;color:#212A5F;font-size:15px;margin-bottom:8px}
+.ot-pill{font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px}
+.ot-pill.open{background:#E5F7EF;color:#14805A}.ot-pill.shut{background:#EEF1F5;color:#7A8698}
+.ot-m .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ot-m label{font-size:11px;font-weight:700;color:#6F86A3;text-transform:uppercase;letter-spacing:.05em}
+.ot-m input{display:block;width:100%;box-sizing:border-box;margin-top:4px;border:1.5px solid #CFE0EE;border-radius:10px;padding:8px;font:700 15px 'Fira Sans',sans-serif;color:#212A5F;background:#fff}
+.sci.later{opacity:.5;filter:grayscale(.6)}
+.sci-when{font-size:11.5px;font-weight:700;color:#6F86A3;background:#EEF1F5;border-radius:999px;padding:5px 10px;white-space:nowrap}
+@media (max-width:900px){.ot-grid{grid-template-columns:1fr}}
+
+.mm-ed{border:1px solid #CFE0EE;background:#fff;color:#212A5F;border-radius:10px;padding:7px 12px;font:700 12.5px 'Fira Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.mm-ed:hover{border-color:#2B7BBF;color:#1F5F98}
+.mm-k small{display:block;font-size:11.5px;color:#7A8DA8;margin-top:5px}
+.mm-form textarea{display:block;width:100%;box-sizing:border-box;margin-top:5px;border:1.5px solid #CFE0EE;border-radius:10px;padding:9px 10px;font:500 13.5px 'Fira Sans',sans-serif;color:#212A5F;min-height:58px;resize:vertical}
+.mm-form .mm-fg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mm-form .mm-fg.nut{grid-template-columns:repeat(7,minmax(0,1fr))}
+.mm-meal .cur{display:block;margin-top:10px;font-size:12.5px;color:#1F5F98;font-weight:700}
+@media (max-width:900px){.mm-fg.nut{grid-template-columns:repeat(2,minmax(0,1fr))}.mm-fg.two{grid-template-columns:1fr}}
 /* patient: follow the tray runner */
 .tracker .steps .st{display:block;padding:0;border-radius:0;white-space:normal;gap:0;font-weight:500;min-width:0;flex:1 1 0}
 @media (max-width:760px){.tracker > div:first-child{flex-basis:100%;min-width:0}.tracker .steps{flex-basis:100%;min-width:0;width:100%}}
@@ -2208,6 +2245,7 @@ body:not(.one-view) .uchip .nm,body:not(.one-view) .uchip button span{display:no
 <main id="menuView" class="hidden">
   <div class="mm-hd"><div><div class="kick">Kitchen · إدارة القائمة</div><h2>Menu manager</h2>
     <p>Upload dish photos, set Staff Café prices and patient tray costs, and switch any dish off when it is not available. Changes show at once on the patient tablets, the dietitian planner and the Staff Café.</p></div></div>
+  <div class="ot-card" id="otCard"></div>
   <div class="mm-tabs" id="mmTabs"></div>
   <div class="mm-kpi" id="mmKpi"></div>
   <div id="mmBody"></div>
@@ -4665,7 +4703,18 @@ const MEALS = {
   breakfast:{label:'Breakfast', lux:'Breakfast', ar:'الفطور', win:'6:30 – 8:30 AM', tip:'Try oatmeal → whole wheat toast, or dates → seasonal fruit.'},
   lunch:{label:'Lunch', lux:'Luncheon', ar:'الغداء', win:'12:00 – 2:00 PM', tip:'Try brown rice → bread, or apple → sugar-free jelly.'},
   dinner:{label:'Dinner', lux:'Dinner', ar:'العشاء', win:'6:00 – 8:00 PM', tip:'Try roast potatoes → steamed vegetables, or muhallabia → sugar-free jelly.'}};
-const NOW_MEAL = (h => h < 10.5 ? 'breakfast' : h < 16 ? 'lunch' : 'dinner')(new Date().getHours() + new Date().getMinutes()/60);
+/* ===== ORDERING TIMES =====
+   Set by the kitchen supervisor, Hospitality Manager or IT in Menu Manager. Outside its time a meal is greyed
+   out and nobody can choose dishes or send an order. Demo: kept in this browser; live: a Settings list in SharePoint. */
+const OT_DEF = {breakfast:{from:'06:00', to:'09:30'}, lunch:{from:'11:00', to:'14:30'}, dinner:{from:'17:00', to:'20:30'}};
+let OT = (()=>{ try{ return Object.assign({}, OT_DEF, JSON.parse(localStorage.getItem('kh-meal-times')) || {}); }catch(e){ return Object.assign({}, OT_DEF); } })();
+const otMin = t => { const [h,m] = String(t).split(':').map(Number); return h*60 + (m||0); };
+const nowMin = () => { const d = new Date(); return d.getHours()*60 + d.getMinutes(); };
+const fmt12 = t => { let [h,m] = String(t).split(':').map(Number); const ap = h<12 ? 'AM' : 'PM'; h = h%12 || 12; return `${h}:${String(m||0).padStart(2,'0')} ${ap}`; };
+function mealOpen(m){ const w = OT[m], n = nowMin(); return !!w && n >= otMin(w.from) && n < otMin(w.to); }
+function mealOpenText(m){ const w = OT[m], n = nowMin(); return mealOpen(m) ? `Order until ${fmt12(w.to)}` : n < otMin(w.from) ? `Opens at ${fmt12(w.from)}` : `Closed · opens ${fmt12(w.from)} tomorrow`; }
+const mealPick = () => { const ks = ['breakfast','lunch','dinner'], open = ks.find(mealOpen); if(open) return open; const n = nowMin(); return ks.find(k=>n < otMin(OT[k].from)) || 'breakfast'; };
+const NOW_MEAL = mealPick();
 let meal = NOW_MEAL, MENU = MENUS[meal];
 
 const NUT = [ // label, unit, illustrative per-meal guide (protein is a minimum target)
@@ -4745,11 +4794,15 @@ function tick(){
     el.style.width = Math.min(p,1)*100+'%'; el.classList.toggle('over', p > 1);
   });
 }
-const cutoffAt = Date.now() + 45*MIN; // demo: 45-minute ordering window from page load
+let otSig = '';
 function cutoffTick(){
-  const left = Math.max(0, cutoffAt - Date.now()), m = Math.ceil(left/MIN);
-  $('cutVal').textContent = m;
-  $('cutRing').style.strokeDashoffset = 351.9 * (1 - left/(45*MIN));
+  const W = OT[meal], open = mealOpen(meal), span = (otMin(W.to) - otMin(W.from)) * MIN;
+  const d = new Date(); d.setHours(0, otMin(W.to), 0, 0); const left = open ? Math.max(0, d - Date.now()) : 0;
+  $('cutVal').textContent = open ? (left >= 60*MIN ? Math.floor(left/(60*MIN))+'h '+Math.ceil((left%(60*MIN))/MIN)+'m' : Math.ceil(left/MIN)) : '—';
+  const lbl = $('cutVal').nextElementSibling; if(lbl) lbl.textContent = open ? 'left to order' : 'ordering closed';
+  $('cutRing').style.strokeDashoffset = 351.9 * (1 - (span ? left/span : 0));
+  const sig = ['breakfast','lunch','dinner'].map(mealOpen).join();
+  if(sig !== otSig){ const first = !otSig; otSig = sig; if(!first){ renderMenu(); renderSummary(); applyMealLabels(); if(view==='diet') renderDietitian(); if($('scMenu')) renderScMenu(); } }
   renderSlots();
 }
 
@@ -4824,7 +4877,9 @@ function applyMealLabels(){
   document.querySelectorAll('.mealLc').forEach(e=>e.textContent = M.label.toLowerCase());
   document.querySelectorAll('.lux-panel .meal').forEach(b=>{
     b.classList.toggle('active', b.dataset.meal===meal);
-    const nb = b.querySelector('b'); nb.innerHTML = MEALS[b.dataset.meal].label + (b.dataset.meal===NOW_MEAL ? '<span class="now">· now</span>' : '');
+    const mk = b.dataset.meal, op = mealOpen(mk); b.classList.toggle('closed', !op);
+    const nb = b.querySelector('b'); nb.innerHTML = MEALS[mk].label + (op ? '<span class="now">· open</span>' : '');
+    let ot = b.querySelector('.ot'); if(!ot){ ot = document.createElement('em'); ot.className = 'ot'; ot.style.fontStyle = 'normal'; b.appendChild(ot); } ot.textContent = mealOpenText(mk);
   });
   if($('dtMsw')) $('dtMsw').innerHTML = Object.keys(MEALS).map(k=>`<button class="${k===meal?'on':''}" onclick="setMeal('${k}')">${MEALS[k].label}</button>`).join('');
 }
@@ -4847,7 +4902,9 @@ function renderStepper(){
 const ROMAN = ['I','II','III','IV','V'];
 function renderMenu(){
   let k = 0;
-  $('menu').innerHTML = MENU.map((c,ci)=>`
+  const shut = !mealOpen(meal), W = OT[meal];
+  $('menu').classList.toggle('menu-closed', shut);
+  $('menu').innerHTML = (shut ? `<div class="mc-banner"><div class="ic">🕒</div><div><b>${MEALS[meal].label} ordering is closed</b><span>${MEALS[meal].label} orders are taken from ${fmt12(W.from)} to ${fmt12(W.to)}. ${mealOpenText(meal)}.</span><span class="ar">الطلب مغلق حالياً</span></div></div>` : '') + MENU.map((c,ci)=>`
     <section class="cat" id="cat-${ci}">
       <header class="course-h"><span class="num">${ROMAN[ci]}</span><div><h3>${c.cat}</h3><span class="ar">${c.ar}</span></div><span class="rule"></span><small>Select one</small></header>
       <div class="grid">${c.items.map((f,i)=>`
@@ -4888,6 +4945,7 @@ function openDish(ci, i){
   $('dishModal').classList.remove('hidden');
 }
 function pick(cat, i, el){
+  if(!mealOpen(meal)){ toast(`${MEALS[meal].label} ordering is closed · ${mealOpenText(meal)}`); return; }
   const ff = (MENU.find(c=>c.cat===cat)||{items:[]}).items[i]; if(ff && ff.off){ toast('Sorry, this dish is not available today'); return; }
   if(!dOk(cat,i)){ toast('Your dietitian has not included this dish today'); return; }
   sel[cat] = i;
@@ -4922,9 +4980,9 @@ function renderSummary(){
   $('alert').classList.toggle('show', overs.length > 0);
   $('alertTxt').innerHTML = `<b>Above the diabetic meal guide for ${overs.join(' & ')}.</b> You can still send the order — it will be flagged for the dietitian to review. ${MEALS[meal].tip}`;
   const left = 5 - ch.length;
-  $('submit').disabled = left > 0;
+  $('submit').disabled = left > 0 || !mealOpen(meal);
   renderMbar();
-  $('submit').textContent = left > 0 ? `Choose ${left} more item${left>1?'s':''}` : 'Send order to kitchen →';
+  $('submit').textContent = !mealOpen(meal) ? `${MEALS[meal].label} ordering closed · ${mealOpenText(meal)}` : left > 0 ? `Choose ${left} more item${left>1?'s':''}` : 'Send order to kitchen →';
 }
 function _rs(){}
 function resetSel(){ sel = {}; renderMenu(); renderStepper(); renderSummary(); }
@@ -4945,6 +5003,7 @@ function announce(o){
 }
 function submitOrder(){
   if(chosen().length !== 5) return;
+  if(!mealOpen(meal)){ toast(`${MEALS[meal].label} ordering is closed`); renderSummary(); return; }
   const tot = totals(), asap = slot.type==='asap', late = slot.type==='later', due = asap ? Date.now()+30*MIN : slot.t, reason = late ? slot.reason : null;
   const o = makeOrder({meal, patient:PT.name||'Demo Patient', mrn:PT.mrn||'', room:LOC.room, bed:LOC.bed, where:LOC.where, diet:'Diabetic / Regular', items:chosen().map(x=>({cat:x.cat,n:x.n})), nut:tot, mine:true,
     due, asap, late, reason, flag: tot[1] > NUT[1][2] || tot[4] > NUT[4][2]});
@@ -5400,6 +5459,7 @@ function dtSend(){
   renderDietitian();
 }
 function dtOrder(){
+  if(!mealOpen(meal)) return toast(`${MEALS[meal].label} ordering is closed · ${mealOpenText(meal)}. You can still send the menu to the bedside.`);
   const d = draft(dtRoom); if(!dtValid(d)) return;
   const pt = PATIENTS.find(x=>x.room===dtRoom);
   const items = MENU.map(c=>({cat:c.cat, ...c.items[d.rec[c.cat]]}));
@@ -5629,12 +5689,13 @@ function renderScMine(){
 function renderScMenu(){
   $('scCats').innerHTML = SC_MENU.map((c,i)=>`<button class="${scCat===i?'on':''}" onclick="scCat=${i};renderScMenu();document.getElementById('scc-${i}').scrollIntoView({behavior:'smooth',block:'start'})">${c.cat}</button>`).join('');
   $('scMenu').innerHTML = SC_MENU.map((c,ci)=>`<section class="sc-sec" id="scc-${ci}"><header class="course-h"><span class="num">${ROMAN[ci]||ci+1}</span><div><h3>${c.cat}</h3><span class="ar">${c.ar}</span></div><span class="rule"></span></header>
-    <div class="sc-grid">${c.items.filter(f=>!f.meals || f.meals.includes(cafeMealNow())).map(f=>{ const q = cart[f.id]||0;
-      return `<div class="sci ${q?'in':''} ${f.off?'off':''}"><div class="sci-ic">${f.img?`<img src="${f.img}" alt="">`:f.e}</div><div class="sci-tx"><b>${f.n}</b><span class="ar">${f.ar}</span><small>${f.k} kcal</small></div>
-        <div class="sci-r"><div class="sci-p">${f.p.toFixed(3)} <small>KWD</small></div>${f.off?'<span class="sci-sold">Sold out</span>':q?`<div class="qty"><button onclick="scAdd('${f.id}',-1)">−</button><b>${q}</b><button onclick="scAdd('${f.id}',1)">+</button></div>`:`<button class="sci-add" onclick="scAdd('${f.id}',1)">+ Add</button>`}</div></div>`}).join('')}</div></section>`).join('');
+    <div class="sc-grid">${c.items.map(f=>{ const q = cart[f.id]||0, later = f.meals && !f.meals.includes(cafeMealNow());
+      return `<div class="sci ${q?'in':''} ${f.off?'off':''} ${later?'later':''}"><div class="sci-ic">${f.img?`<img src="${f.img}" alt="">`:f.e}</div><div class="sci-tx"><b>${f.n}</b><span class="ar">${f.ar}</span><small>${f.k} kcal</small></div>
+        <div class="sci-r"><div class="sci-p">${f.p.toFixed(3)} <small>KWD</small></div>${f.off?'<span class="sci-sold">Sold out</span>':later?`<span class="sci-when">${f.meals.map(m=>MEALS[m].label).join(' · ')} only</span>`:q?`<div class="qty"><button onclick="scAdd('${f.id}',-1)">−</button><b>${q}</b><button onclick="scAdd('${f.id}',1)">+</button></div>`:`<button class="sci-add" onclick="scAdd('${f.id}',1)">+ Add</button>`}</div></div>`}).join('')}</div></section>`).join('');
 }
 function scAdd(id, d){
   if(d>0 && (SC_ITEM(id)||{}).off){ toast('Sorry, this item is sold out'); return; }
+  const fm = (SC_ITEM(id)||{}).meals; if(d>0 && fm && !fm.includes(cafeMealNow())){ toast(`Served at ${fm.map(m=>MEALS[m].label.toLowerCase()).join(' and ')} only`); return; }
   cart[id] = Math.max(0, (cart[id]||0) + d); if(!cart[id]) delete cart[id];
   if(d>0) beep(1200);
   renderScMenu(); renderScCart();
@@ -6669,19 +6730,26 @@ function ptkAnimate(root){
    Demo: saved in this browser (kh-meal-menu). Live: a MenuItems list + a photo library in SharePoint. */
 let MM = store.get('kh-meal-menu', {items:{}, added:[]}), mmTab = 'cafe', mmAdd = null, mmTarget = null;
 const MM_TABS = [['cafe','Staff Café','Prices · availability'],['breakfast','Patient breakfast','Photos · cost'],['lunch','Patient lunch','Photos · cost'],['dinner','Patient dinner','Photos · cost']];
-const mmKey = (tab, cat, f) => tab==='cafe' ? 'cafe|'+f.id : `${tab}|${cat}|${f.n}`;
+const mmKey = (tab, cat, f) => tab==='cafe' ? 'cafe|'+f.id : `${tab}|${cat}|${f.n0||f.n}`; // the original name keeps the key stable after a rename
 const mmCats = tab => tab==='cafe' ? SC_MENU : MENUS[tab];
 function mmApply(){ // put saved photos, prices and switches onto the menus
-  MM.added.forEach(a=>{ const cats = mmCats(a.tab), c = cats && cats.find(x=>x.cat===a.cat); if(c && !c.items.some(x=>a.tab==='cafe' ? x.id===a.item.id : x.n===a.item.n)) c.items.push(Object.assign({custom:true}, a.item)); });
+  MM.added.forEach(a=>{ const cats = mmCats(a.tab), c = cats && cats.find(x=>x.cat===a.cat); if(c && !c.items.some(x=>a.tab==='cafe' ? x.id===a.item.id : (x.n0||x.n)===a.item.n)) c.items.push(Object.assign({custom:true}, a.item)); });
+  const gone = [];
   MM_TABS.forEach(([tab])=>mmCats(tab).forEach(c=>c.items.forEach(f=>{ const o = MM.items[mmKey(tab,c.cat,f)]; if(!o) return;
+    if(o.hide){ gone.push([c, f]); return; }
+    if(o.n!=null && o.n!==f.n){ f.n0 = f.n0 || f.n; f.n = o.n; }
+    ['ar','d','da','tag'].forEach(k=>{ if(o[k]!=null) f[k] = o[k]; });
+    if(o.v) f.v = o.v.slice(); if(o.k!=null && tab==='cafe') f.k = o.k;
     if(o.img){ if(!f.img0 && !f.custom) f.img0 = f.img || ''; f.img = o.img; if(tab!=='cafe') f.alt = ''; }
     if(o.p!=null && tab==='cafe') f.p = o.p; if(tab==='cafe' && 'meals' in o) f.meals = o.meals; if(o.cost!=null) f.cost = o.cost; f.off = !!o.off; })));
+  gone.forEach(([c,f])=>{ const i = c.items.indexOf(f); if(i>-1) c.items.splice(i,1); });
 }
 function mmSave(msg){ try{ localStorage.setItem('kh-meal-menu', JSON.stringify(MM)); if(msg) toast(msg); }catch(e){ toast('This browser is full — remove some photos (demo storage limit)'); } mmApply(); mmRefresh(); }
 function mmRefresh(){ if(typeof renderScMenu==='function' && $('scMenu')) renderScMenu(); if($('menu')) renderMenu(); if(view==='diet') renderDietitian(); if(view==='menu') renderMenuMgr(); }
 function mmSet(key, field, val){ (MM.items[key] = MM.items[key] || {})[field] = val; }
 function renderMenuMgr(){
   if(!$('mmBody')) return;
+  renderOtCard();
   $('mmTabs').innerHTML = MM_TABS.map(([k,n,sub])=>`<button class="${mmTab===k?'on':''}" onclick="mmTab='${k}';mmF=null;renderMenuMgr()">${n}<small>${sub}</small></button>`).join('');
   const cats = mmCats(mmTab), all = cats.flatMap(c=>c.items), off = all.filter(f=>f.off).length, ph = all.filter(f=>MM.items[mmKey(mmTab, cats.find(c=>c.items.includes(f)).cat, f)]?.img).length;
   $('mmKpi').innerHTML = `<span><b>${all.length}</b>dishes</span><span class="${off?'warn':''}"><b>${off}</b>not available</span><span><b>${ph}</b>with your own photo</span>`;
@@ -6693,7 +6761,7 @@ function renderMenuMgr(){
         <div class="mm-nm"><b>${esc(f.n)}</b><span dir="rtl">${esc(f.ar||'')}</span><small>${cafe ? (f.k||0)+' kcal' : (f.v ? f.v[0]+' kcal · '+f.v[1]+' g carbs' : '')}${f.custom?' · added by kitchen':''}${mine?` · <a href="#" onclick="event.preventDefault();mmResetPhoto('${key.replace(/'/g,"\\'")}')">reset photo</a>`:''}</small>
           <div class="mm-ml">${MM_MEALS.map(([m,l])=>{ const on = mmServed(mmTab,f).includes(m); return cafe ? `<button class="${on?'on':''}" onclick="mmCafeMeal('${key}','${m}')">${l}</button>` : `<span class="${on?'on':''}">${l}</span>`; }).join('')}</div></div>
         <div class="mm-pr"><label>${cafe?'Price (KWD)':'Cost per portion (KWD)'}</label><input type="number" step="0.050" min="0" value="${cafe ? (f.p!=null?f.p.toFixed(3):'') : (f.cost!=null?f.cost.toFixed(3):'')}" placeholder="${cafe?'0.000':'optional'}" onchange="mmPrice('${key.replace(/'/g,"\\'")}',this.value,${cafe})"></div>
-        <div class="mm-k" style="font-size:12px;color:#7A8DA8">${f.tag?esc(f.tag):''}</div>
+        <div class="mm-k"><button class="mm-ed" onclick="mmOpenEdit('${key.replace(/'/g,"\\'")}')">✎ Edit</button>${f.tag?`<small>${esc(f.tag)}</small>`:''}</div>
         <label class="mm-av ${f.off?'no':''}"><input type="checkbox" ${f.off?'':'checked'} onchange="mmToggle('${key.replace(/'/g,"\\'")}',!this.checked,'${esc(f.n).replace(/'/g,"\\'")}')"><i></i>${f.off?'Not available':'Available'}</label>
         ${f.custom?`<button class="mm-del" title="Delete this dish" onclick="mmDelete('${key.replace(/'/g,"\\'")}')">🗑</button>`:'<span></span>'}
       </div>`; }).join('')}</div>`).join('');
@@ -6750,22 +6818,26 @@ function mmOpenAdd(ci){
 }
 function mmFormHTML(){
   const f = mmF, cafe = f.cafe, v = k => esc(f[k]||'');
-  return `<div class="mm-form"><h3>Add a dish ${cafe?'to the Staff Café':'to the patient menu'}</h3><p class="sub">Choose when it is served: breakfast, lunch, dinner, or more than one.</p>
+  const ed = f.mode==='edit', NUTN = ['Calories (kcal)','Carbs (g)','Protein (g)','Fat (g)','Sodium (mg)','Potassium (mg)','Phosphorus (mg)'];
+  return `<div class="mm-form" id="mmFormBox"><h3>${ed ? 'Edit dish · '+esc(f.orig) : 'Add a dish '+(cafe?'to the Staff Café':'to the patient menu')}</h3><p class="sub">${ed ? 'Change any detail, then save. Changes show at once on the tablets, the dietitian planner and the café.' : 'Choose when it is served: breakfast, lunch, dinner, or more than one.'}</p>
     <div class="mm-fg">
       <label>Name (English)<input id="mmFN" value="${v('n')}" oninput="mmF.n=this.value" placeholder="e.g. ${cafe?'Spanish Latte':'Grilled Salmon'}"></label>
       <label>Name (Arabic)<input value="${v('ar')}" oninput="mmF.ar=this.value" dir="rtl" placeholder="الاسم بالعربي"></label>
       <label>${cafe?'Price (KWD)':'Cost per portion (KWD)'}<input type="number" step="0.050" min="0" value="${v('p')}" oninput="mmF.p=this.value" placeholder="${cafe?'0.750':'optional'}"></label>
-      <label>Calories (kcal)<input type="number" min="0" value="${v('k')}" oninput="mmF.k=this.value" placeholder="0"></label>
-      ${cafe ? `<label>Section<select onchange="mmF.ccat=this.value">${SC_MENU.map(c=>`<option ${c.cat===f.ccat?'selected':''}>${esc(c.cat)}</option>`).join('')}</select></label>`
+      ${ed && !cafe ? '' : `<label>Calories (kcal)<input type="number" min="0" value="${v('k')}" oninput="mmF.k=this.value" placeholder="0"></label>`}
+      ${ed ? (cafe ? '' : `<label>Tag on the photo<input value="${v('tag')}" oninput="mmF.tag=this.value" placeholder="e.g. High protein"></label>`) : cafe ? `<label>Section<select onchange="mmF.ccat=this.value">${SC_MENU.map(c=>`<option ${c.cat===f.ccat?'selected':''}>${esc(c.cat)}</option>`).join('')}</select></label>`
              : `<label>Carbohydrate (g)<input type="number" min="0" value="${v('carbs')}" oninput="mmF.carbs=this.value" placeholder="0"></label><label>Protein (g)<input type="number" min="0" value="${v('prot')}" oninput="mmF.prot=this.value" placeholder="0"></label>`}
     </div>
+    ${ed && !cafe ? `<div class="mm-fg two"><label>Description (English)<textarea oninput="mmF.d=this.value">${v('d')}</textarea></label><label>Description (Arabic)<textarea dir="rtl" oninput="mmF.da=this.value">${v('da')}</textarea></label></div>
+      <div class="mm-sec">Nutrition per portion</div>
+      <div class="mm-fg nut">${NUTN.map((l,j)=>`<label>${l}<input type="number" min="0" value="${f.v[j]??0}" oninput="mmF.v[${j}]=this.value"></label>`).join('')}</div>` : ''}
     <div class="mm-sec">Served at</div>
     <div class="mm-meals">${MM_MEALS.map(([m,label])=>`<div class="mm-meal ${f.meals[m]?'on':''}" onclick="if(event.target.tagName!=='SELECT'){mmF.meals.${m}=!mmF.meals.${m};renderMenuMgr()}">
       <div class="hd"><i>${f.meals[m]?'✓':''}</i>${label}<small>${MEALS[m]?.win||''}</small></div>
-      ${cafe ? '' : `<select onchange="mmF.cats.${m}=this.value"><option value="">Choose course</option>${MENUS[m].map(c=>`<option ${f.cats[m]===c.cat?'selected':''}>${esc(c.cat)}</option>`).join('')}</select>`}
+      ${cafe ? '' : f.has && f.has[m] ? `<span class="cur">Course: ${esc(f.has[m])}</span>` : `<select onchange="mmF.cats.${m}=this.value"><option value="">Choose course</option>${MENUS[m].map(c=>`<option ${f.cats[m]===c.cat?'selected':''}>${esc(c.cat)}</option>`).join('')}</select>`}
     </div>`).join('')}</div>
     <div class="mm-err">${esc(f.err||'')}</div>
-    <div class="mm-actions"><button class="lt" onclick="mmF=null;renderMenuMgr()">Cancel</button><button onclick="mmCreate2()">Add dish</button></div></div>`;
+    <div class="mm-actions"><button class="lt" onclick="mmF=null;renderMenuMgr()">Cancel</button><button onclick="${ed?'mmSaveEdit()':'mmCreate2()'}">${ed?'Save changes':'Add dish'}</button></div></div>`;
 }
 function mmCreate2(){
   const f = mmF, n = f.n.trim(), ar = f.ar.trim(), p = parseFloat(f.p), k = parseInt(f.k)||0;
@@ -6796,7 +6868,68 @@ function mmCafeMeal(key, m){
   const arr = MM_MEALS.map(x=>x[0]).filter(x=>cur.has(x)); mmSet(key, 'meals', arr.length===3 ? null : arr); f.meals = arr.length===3 ? null : arr;
   mmSave(`${f.n} · served at ${arr.join(', ')}`);
 }
-const cafeMealNow = () => (h => h < 10.5 ? 'breakfast' : h < 16 ? 'lunch' : 'dinner')(new Date().getHours() + new Date().getMinutes()/60);
+const cafeMealNow = () => { const n = nowMin(); return n < otMin(OT.lunch.from) ? 'breakfast' : n < otMin(OT.dinner.from) ? 'lunch' : 'dinner'; };
+
+
+function renderOtCard(){
+  $('otCard').innerHTML = `<h3>Ordering times</h3><p class="sub">Patients and dietitians can order a meal only between these times; outside them the menu is greyed out. The Staff Café uses them to split the day.</p>
+    <div class="ot-grid">${['breakfast','lunch','dinner'].map(m=>`<div class="ot-m"><div class="hd">${MEALS[m].label}<span class="ot-pill ${mealOpen(m)?'open':'shut'}">${mealOpen(m)?'Open now':'Closed'}</span></div>
+      <div class="row"><label>From<input type="time" value="${OT[m].from}" onchange="otSet('${m}','from',this.value)"></label><label>To<input type="time" value="${OT[m].to}" onchange="otSet('${m}','to',this.value)"></label></div></div>`).join('')}</div>`;
+}
+function otSet(m, k, v){
+  if(!/^\d\d:\d\d$/.test(v)) return renderOtCard();
+  const w = Object.assign({}, OT[m], {[k]:v});
+  if(otMin(w.from) >= otMin(w.to)){ toast('The "to" time must be after the "from" time'); return renderOtCard(); }
+  OT[m] = w; try{ localStorage.setItem('kh-meal-times', JSON.stringify(OT)); }catch(e){}
+  audit(SESSION ? SESSION.name : 'Kitchen', `${MEALS[m].label} ordering time set to ${fmt12(w.from)} – ${fmt12(w.to)}`);
+  toast(`${MEALS[m].label} ordering: ${fmt12(w.from)} – ${fmt12(w.to)}`);
+  otSig = ''; cutoffTick(); renderMenu(); renderSummary(); applyMealLabels(); renderOtCard(); if($('scMenu')) renderScMenu();
+}
+addEventListener('storage', e=>{ if(e.key==='kh-meal-times'){ try{ OT = Object.assign({}, OT_DEF, JSON.parse(e.newValue)||{}); }catch(x){} otSig=''; cutoffTick(); renderMenu(); renderSummary(); applyMealLabels(); if(view==='menu') renderOtCard(); } });
+
+
+/* edit an existing dish (built-in or added) */
+function mmOpenEdit(key){
+  const [tab] = key.split('|'), cafe = tab==='cafe';
+  let hit = null; mmCats(tab).forEach(c=>c.items.forEach(f=>{ if(mmKey(tab,c.cat,f)===key) hit = [c,f]; }));
+  if(!hit) return; const [c, f] = hit;
+  if(cafe){
+    mmF = {mode:'edit', key, cafe:true, orig:f.n, n:f.n, ar:f.ar||'', p:f.p!=null?f.p.toFixed(3):'', k:String(f.k||0), ccat:c.cat, err:'',
+      meals:Object.fromEntries(MM_MEALS.map(([m])=>[m, (f.meals || ['breakfast','lunch','dinner']).includes(m)])), cats:{}};
+  } else {
+    const has = {}; MM_MEALS.forEach(([m])=>{ const cc = MENUS[m].find(x=>x.items.some(y=>y.n===f.n)); if(cc) has[m] = cc.cat; });
+    mmF = {mode:'edit', key, cafe:false, tab, orig:f.n, n:f.n, ar:f.ar||'', d:f.d||'', da:f.da||'', tag:f.tag||'', v:(f.v||[0,0,0,0,0,0,0]).slice(),
+      p:f.cost!=null?f.cost.toFixed(3):'', err:'', has, meals:Object.fromEntries(MM_MEALS.map(([m])=>[m, !!has[m]])), cats:{}};
+  }
+  renderMenuMgr(); setTimeout(()=>{ const b = $('mmFormBox'); if(b) b.scrollIntoView({behavior:'smooth', block:'start'}); }, 50);
+}
+function mmSaveEdit(){
+  const f = mmF, n = f.n.trim(), fail = e => { f.err = e; renderMenuMgr(); };
+  const ms = MM_MEALS.map(x=>x[0]).filter(m=>f.meals[m]);
+  if(n.length < 2) return fail('Enter the dish name');
+  if(!ms.length) return fail('Keep the dish on at least one of breakfast, lunch or dinner');
+  if(f.cafe){
+    const p = parseFloat(f.p); if(isNaN(p) || p <= 0) return fail('Enter the price in KWD');
+    if(n.toLowerCase()!==f.orig.toLowerCase() && SC_MENU.some(c=>c.items.some(x=>x.n.toLowerCase()===n.toLowerCase()))) return fail('Another café item already has that name');
+    Object.assign(MM.items[f.key] = MM.items[f.key] || {}, {n, ar:f.ar.trim(), k:parseInt(f.k)||0, p:Math.round(p*1000)/1000, meals: ms.length===3 ? null : ms});
+    const it = SC_ITEM(f.key.split('|')[1]); if(it) it.meals = ms.length===3 ? null : ms;
+  } else {
+    const miss = ms.find(m=>!f.has[m] && !f.cats[m]); if(miss) return fail(`Choose the ${miss} course`);
+    if(n.toLowerCase()!==f.orig.toLowerCase() && ms.some(m=>MENUS[m].some(c=>c.items.some(x=>x.n.toLowerCase()===n.toLowerCase())))) return fail('Another dish already has that name');
+    const v = f.v.map(x=>Math.max(0, Math.round(+x || 0))), cost = f.p==='' ? null : Math.round(parseFloat(f.p)*1000)/1000;
+    if(f.p!=='' && isNaN(cost)) return fail('Enter the cost as a number, e.g. 0.850');
+    const fields = {n, ar:f.ar.trim(), d:f.d.trim(), da:f.da.trim(), tag:f.tag.trim(), v, cost};
+    MM_MEALS.forEach(([m])=>{
+      const c = MENUS[m].find(x=>x.items.some(y=>y.n===f.orig)), it = c && c.items.find(y=>y.n===f.orig), key = it && mmKey(m, c.cat, it);
+      if(it && f.meals[m]) Object.assign(MM.items[key] = MM.items[key] || {}, fields, {hide:false});
+      else if(it && !f.meals[m]) (MM.items[key] = MM.items[key] || {}).hide = true;
+      else if(!it && f.meals[m]){ const src = Object.values(MENUS).flatMap(x=>x.flatMap(cc=>cc.items)).find(y=>y.n===f.orig) || {};
+        MM.added.push({tab:m, cat:f.cats[m], item:{e:src.e||'🍽', img:src.img||'', alt:src.alt||'', ...fields}}); }
+    });
+  }
+  audit(SESSION ? SESSION.name : 'Kitchen', `Edited dish · ${f.orig}${n!==f.orig?' → '+n:''}`);
+  mmF = null; mmSave(`${n} saved`);
+}
 
 /* --- manager live map --- */
 function renderTrack(){
