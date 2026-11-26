@@ -350,6 +350,132 @@
 .ml-hdr b{color:#33415F;font-weight:600}
 .ml-body{background:#EEF3F8;padding:18px}
 .ml-note{font-size:11.5px;color:#7A8DA8;padding:10px 18px 14px}
+
+/* dietitian: start with room, MRN and patient name */
+.dt-add{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border:1px dashed #8CC8F0;background:#F4F9FD;color:#1F5F98;border-radius:14px;padding:11px;font:700 13.5px 'Fira Sans',sans-serif;cursor:pointer;margin-bottom:10px}
+.dt-add:hover{background:#EAF4FC}
+.dt-add.on{border-style:solid;border-color:#2B7BBF;background:#EAF4FC}
+.dtn{max-width:760px;margin:6px auto 10px}
+.dtn-k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#2F86C8;font-weight:700}
+.dtn h3{font-family:'Cormorant Garamond',serif;font-size:36px;color:#212A5F;margin:6px 0 4px;font-weight:600}
+.dtn .lead{color:#5B6B8C;font-size:14.5px;margin:0 0 20px}
+.dtn-steps{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.dtn-steps span{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#9AA8BE;background:#F4F9FD;border:1px solid #E1ECF5;border-radius:999px;padding:6px 12px 6px 6px}
+.dtn-steps span i{width:22px;height:22px;border-radius:50%;background:#E1ECF5;color:#6F86A3;display:grid;place-items:center;font-style:normal;font-size:11.5px}
+.dtn-steps span.on{color:#212A5F;border-color:#8CC8F0;background:#EAF4FC}.dtn-steps span.on i{background:#2B7BBF;color:#fff}
+.dtn-sec{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6F86A3;margin:4px 0 10px}
+.dtn-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 110px;gap:14px;margin-bottom:18px}
+.dtn-g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px;margin-bottom:18px}
+.dtn label{display:block;font-size:13px;font-weight:700;color:#212A5F}
+.dtn label small{font-weight:500;color:#7A8DA8;font-family:'Tajawal',sans-serif;margin-left:6px}
+.dtn label input,.dtn label select{margin-top:7px}
+.dtn label .err{display:block;margin-top:4px}
+.dtn input,.dtn select{width:100%;box-sizing:border-box;border:1.5px solid #CFE0EE;border-radius:12px;padding:12px 13px;font:500 15px 'Fira Sans',sans-serif;color:#212A5F;background:#fff;outline:none}
+.dtn input:focus,.dtn select:focus{border-color:#2B7BBF;box-shadow:0 0 0 4px rgba(43,123,191,.12)}
+.dtn input.bad,.dtn select.bad{border-color:#D9534F}
+.dtn .err{font-size:12px;color:#C0392B;font-weight:600;min-height:14px}
+.dtn-room{display:flex;align-items:center;gap:14px;background:#F4F9FD;border:1px solid #DCE9F4;border-radius:16px;padding:12px 16px;margin:-4px 0 18px;min-height:52px}
+.dtn-room b{font-size:26px;color:#212A5F;font-weight:800}.dtn-room span{font-size:13px;color:#5B6B8C}
+.dtn-room.empty{color:#9AA8BE;font-size:13px}
+.dtn-go{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+.dtn-go p{margin:0;font-size:12.5px;color:#7A8DA8;max-width:380px}
+.dtn-go button{border:1px solid #2B7BBF;background:linear-gradient(180deg,#3A93D4,#2B7BBF);color:#fff;border-radius:14px;padding:14px 22px;font:800 15px 'Fira Sans',sans-serif;cursor:pointer;box-shadow:0 5px 0 #1F5F98,0 10px 20px rgba(43,123,191,.25)}
+.dtn-go button:active{transform:translateY(4px);box-shadow:0 1px 0 #1F5F98}
+.bld-h .chip.mrn{background:#EAF4FC;color:#1F5F98}
+.bld-h .chg{border:1px solid #CFE0EE;background:#fff;color:#212A5F;border-radius:10px;padding:8px 12px;font:700 12.5px 'Fira Sans',sans-serif;cursor:pointer}
+@media (max-width:760px){.dtn-g,.dtn-g2{grid-template-columns:1fr}.dtn h3{font-size:28px}}
+
+/* live runner movement */
+.tk-bldw{position:relative}
+.tk-pins{position:absolute;inset:0;pointer-events:none}
+.tk-shaft{position:absolute;top:6px;bottom:6px;width:4px;margin-left:-2px;border-radius:4px;background:repeating-linear-gradient(180deg,#CFE0EE 0 6px,transparent 6px 12px)}
+.tk-pins .tk-pin{position:absolute;left:0;top:0;pointer-events:auto;will-change:transform;transition:transform .45s cubic-bezier(.4,0,.2,1),opacity .4s;white-space:nowrap}
+.tk-pins .tk-pin.ride{transition:transform 1.3s cubic-bezier(.45,0,.25,1)}
+.tk-pins .tk-pin.gone{opacity:0}
+.tk-pins .tk-pin.moving{box-shadow:0 0 0 3px rgba(47,134,200,.25),0 6px 16px rgba(33,42,95,.22);z-index:3}
+.tk-pins .tk-pin.moving .a{animation:tkbob .5s ease-in-out infinite}
+.tk-pins .tk-pin .dir{display:none;font-size:11px;color:#2F86C8;font-weight:800}
+.tk-pins .tk-pin.moving .dir{display:inline}
+@keyframes tkbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.ptk-rn.walk{animation:ptkwalk .45s ease-in-out infinite}
+@keyframes ptkwalk{0%,100%{margin-top:0}50%{margin-top:-3px}}
+.ptk-path .bar,.ptk-rn{transition:left 1.6s cubic-bezier(.45,0,.25,1),width 1.6s cubic-bezier(.45,0,.25,1)}
+@media (prefers-reduced-motion:reduce){.tk-pins .tk-pin,.tk-pins .tk-pin.ride,.ptk-path .bar,.ptk-rn{transition:none}.tk-pins .tk-pin.moving .a,.ptk-rn.walk{animation:none}}
+
+/* ===== MENU MANAGER ===== */
+#menuView{max-width:1500px;margin:0 auto;padding:26px 32px 60px}
+.mm-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:16px}
+.mm-hd .kick{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#2F86C8;font-weight:700}
+.mm-hd h2{font-family:'Cormorant Garamond',serif;font-size:42px;line-height:1.05;margin:6px 0;color:#212A5F;font-weight:600}
+.mm-hd p{margin:0;color:#5B6B8C;font-size:14.5px;max-width:700px}
+.mm-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.mm-tabs button{border:1px solid #CFE0EE;background:linear-gradient(180deg,#fff,#EAF3FA);color:#212A5F;border-radius:14px;padding:11px 16px;font:700 13.5px 'Fira Sans',sans-serif;cursor:pointer;box-shadow:0 4px 0 #B9D2E6}
+.mm-tabs button small{display:block;font-weight:600;font-size:11px;color:#6F86A3}
+.mm-tabs button.on{background:linear-gradient(180deg,#3A93D4,#2B7BBF);color:#fff;border-color:#2B7BBF;transform:translateY(3px);box-shadow:0 1px 0 #1F5F98}
+.mm-tabs button.on small{color:#DCEEFB}
+.mm-kpi{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.mm-kpi span{background:#fff;border:1px solid #E1ECF5;border-radius:12px;padding:8px 14px;font-size:13px;color:#5B6B8C}.mm-kpi b{color:#212A5F;font-size:16px;margin-right:4px}
+.mm-kpi span.warn b{color:#C77700}
+.mm-cat{background:#fff;border:1px solid #E1ECF5;border-radius:20px;padding:16px 18px;margin-bottom:16px;box-shadow:0 10px 30px rgba(33,42,95,.05)}
+.mm-cat h3{margin:0 0 10px;font-size:17px;color:#212A5F;display:flex;align-items:center;gap:10px}
+.mm-cat h3 small{font-family:'Tajawal',sans-serif;color:#7A8DA8;font-weight:500;font-size:14px}
+.mm-cat h3 button{margin-left:auto;border:1px dashed #8CC8F0;background:#F4F9FD;color:#1F5F98;border-radius:10px;padding:7px 12px;font:700 12.5px 'Fira Sans',sans-serif;cursor:pointer}
+.mm-row{display:grid;grid-template-columns:84px minmax(0,1.6fr) 150px 120px 140px 34px;gap:14px;align-items:center;padding:10px 4px;border-top:1px solid #F0F5FA}
+.mm-row.off{background:#FAFBFC}.mm-row.off .mm-nm b{color:#9AA8BE;text-decoration:line-through}
+.mm-ph{position:relative;width:84px;height:64px;border-radius:12px;overflow:hidden;background:#EDF4FA;display:grid;place-items:center;font-size:30px;cursor:pointer;border:1px solid #DCE9F4}
+.mm-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mm-ph i{position:absolute;inset:auto 0 0 0;background:rgba(33,42,95,.78);color:#fff;font-style:normal;font-size:10.5px;font-weight:700;text-align:center;padding:3px 0;opacity:0;transition:opacity .2s}
+.mm-ph:hover i{opacity:1}
+.mm-nm b{display:block;font-size:14.5px;color:#212A5F}.mm-nm span{font-family:'Tajawal',sans-serif;font-size:13px;color:#7A8DA8}
+.mm-nm small{display:block;font-size:11.5px;color:#7A8DA8;margin-top:2px}
+.mm-pr label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7A8DA8;margin-bottom:3px}
+.mm-pr input{width:100%;box-sizing:border-box;border:1.5px solid #CFE0EE;border-radius:10px;padding:8px 10px;font:600 14px 'Fira Sans',sans-serif;color:#212A5F}
+.mm-pr input:focus{outline:none;border-color:#2B7BBF}
+.mm-av{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#14805A;cursor:pointer;user-select:none}
+.mm-av.no{color:#B3261E}
+.mm-av input{display:none}
+.mm-av i{width:40px;height:22px;border-radius:999px;background:#2BA36F;position:relative;flex:none;transition:background .2s}
+.mm-av i::after{content:"";position:absolute;top:3px;left:21px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
+.mm-av.no i{background:#C9D3DF}.mm-av.no i::after{left:3px}
+.mm-del{border:0;background:none;color:#B3261E;font-size:16px;cursor:pointer}
+.mm-new{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;background:#F4F9FD;border:1px solid #DCE9F4;border-radius:14px;padding:12px;margin:8px 0 4px}
+.mm-new input{width:100%;box-sizing:border-box;border:1.5px solid #CFE0EE;border-radius:10px;padding:8px 10px;font:500 13.5px 'Fira Sans',sans-serif}
+.mm-new .full{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end}
+.mm-new button{border:1px solid #2B7BBF;background:#2B7BBF;color:#fff;border-radius:10px;padding:8px 14px;font:700 13px 'Fira Sans',sans-serif;cursor:pointer}
+.mm-new button.lt{background:#fff;color:#212A5F;border-color:#CFE0EE}
+.mm-note{font-size:12px;color:#7A8DA8;margin-top:6px}
+.sci-ic img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.sci-ic{overflow:hidden}
+.sci.off{opacity:.55}.sci.off .sci-tx b{text-decoration:line-through}
+.sci-sold{font-size:12px;font-weight:800;color:#B3261E;background:#FDECEC;border-radius:999px;padding:5px 10px;white-space:nowrap}
+@media (max-width:1000px){.mm-row{grid-template-columns:72px minmax(0,1fr) 110px;}.mm-row .mm-k,.mm-row .mm-del{display:none}.mm-row .mm-av{grid-column:2/-1}.mm-new{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){#menuView{padding:16px 12px 40px}.mm-hd h2{font-size:32px}}
+
+.mm-form{background:#fff;border:1.5px solid #8CC8F0;border-radius:20px;padding:18px 20px;margin-bottom:16px;box-shadow:0 14px 34px rgba(43,123,191,.12)}
+.mm-form h3{margin:0 0 4px;font-size:18px;color:#212A5F}.mm-form .sub{margin:0 0 14px;font-size:13px;color:#6F86A3}
+.mm-fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.mm-form label{display:block;font-size:12px;font-weight:700;color:#212A5F}
+.mm-form label input,.mm-form label select{display:block;width:100%;box-sizing:border-box;margin-top:5px;border:1.5px solid #CFE0EE;border-radius:10px;padding:9px 10px;font:500 14px 'Fira Sans',sans-serif;color:#212A5F;background:#fff}
+.mm-form label input.bad{border-color:#D9534F}
+.mm-sec{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6F86A3;margin:2px 0 8px}
+.mm-meals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:6px}
+.mm-meal{border:1.5px solid #DCE9F4;border-radius:14px;padding:12px;background:#F8FBFE;cursor:pointer;user-select:none}
+.mm-meal.on{border-color:#2B7BBF;background:#EAF4FC}
+.mm-meal .hd{display:flex;align-items:center;gap:10px;font-weight:800;color:#212A5F;font-size:14.5px}
+.mm-meal .hd i{width:22px;height:22px;border-radius:7px;border:2px solid #B9D2E6;display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff;background:#fff}
+.mm-meal.on .hd i{background:#2B7BBF;border-color:#2B7BBF}
+.mm-meal .hd small{margin-left:auto;font-weight:600;color:#7A8DA8;font-size:11.5px}
+.mm-meal select{margin-top:10px;width:100%;border:1.5px solid #CFE0EE;border-radius:10px;padding:8px;font:500 13.5px 'Fira Sans',sans-serif}
+.mm-meal:not(.on) select{display:none}
+.mm-err{color:#C0392B;font-size:12.5px;font-weight:600;min-height:16px;margin:4px 0}
+.mm-actions{display:flex;justify-content:flex-end;gap:10px}
+.mm-actions button{border:1px solid #2B7BBF;background:linear-gradient(180deg,#3A93D4,#2B7BBF);color:#fff;border-radius:12px;padding:10px 18px;font:800 14px 'Fira Sans',sans-serif;cursor:pointer;box-shadow:0 4px 0 #1F5F98}
+.mm-actions button.lt{background:#fff;color:#212A5F;border-color:#CFE0EE;box-shadow:0 4px 0 #DCE9F4}
+.mm-ml{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+.mm-ml button,.mm-ml span{border:1px solid #CFE0EE;background:#fff;color:#9AA8BE;border-radius:999px;padding:2px 9px;font:700 11px 'Fira Sans',sans-serif}
+.mm-ml button{cursor:pointer}
+.mm-ml .on{background:#EAF4FC;border-color:#8CC8F0;color:#1F5F98}
+@media (max-width:900px){.mm-fg{grid-template-columns:1fr 1fr}.mm-meals{grid-template-columns:1fr}}
 /* patient: follow the tray runner */
 .tracker .steps .st{display:block;padding:0;border-radius:0;white-space:normal;gap:0;font-weight:500;min-width:0;flex:1 1 0}
 @media (max-width:760px){.tracker > div:first-child{flex-basis:100%;min-width:0}.tracker .steps{flex-basis:100%;min-width:0;width:100%}}
@@ -1826,6 +1952,8 @@ body:not(.one-view) .uchip .nm,body:not(.one-view) .uchip button span{display:no
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span class="tl">Runner Map</span><span class="ts">Map</span></button>
       <button data-view="nurse" onclick="switchView('nurse')">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V9l8-5 8 5v12M9 21v-6h6v6M12 8v4M10 10h4"/></svg><span class="tl">Nurse Station</span><span class="ts">Nurse</span></button>
+      <button data-view="menu" onclick="switchView('menu')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg><span class="tl">Menu Manager</span><span class="ts">Menu</span></button>
     </nav>
     <div class="clock"><b id="clk">--:--</b><span id="dte"></span></div>
     <div class="uchip hidden" id="uchip"></div>
@@ -2077,6 +2205,15 @@ body:not(.one-view) .uchip .nm,body:not(.one-view) .uchip button span{display:no
 <div id="printArea" aria-hidden="true"></div>
 
 <!-- ===== ACCOUNTS (Hospitality Manager) ===== -->
+<main id="menuView" class="hidden">
+  <div class="mm-hd"><div><div class="kick">Kitchen · إدارة القائمة</div><h2>Menu manager</h2>
+    <p>Upload dish photos, set Staff Café prices and patient tray costs, and switch any dish off when it is not available. Changes show at once on the patient tablets, the dietitian planner and the Staff Café.</p></div></div>
+  <div class="mm-tabs" id="mmTabs"></div>
+  <div class="mm-kpi" id="mmKpi"></div>
+  <div id="mmBody"></div>
+  <input type="file" id="mmFile" accept="image/*" hidden onchange="mmPhoto(this)">
+  <p class="mm-note">Photos are resized to 480 pixels before saving. In this demo, menu changes are kept in this browser only; in the live system they are saved to SharePoint for every device.</p>
+</main>
 <main id="nurseView" class="hidden">
   <div class="ns-hd">
     <div><div class="kick">Nurse station · محطة التمريض</div><h2 id="nsTitle">Patient meals · 8th Floor</h2>
@@ -2102,7 +2239,7 @@ body:not(.one-view) .uchip .nm,body:not(.one-view) .uchip button span{display:no
   <div class="tk-grid">
     <div class="tk-card"><h3>Building · B1 to 10th floor</h3><p class="h3s">Where each runner is now · minutes since they checked in</p>
       <div class="tk-leg"><span><i style="background:#212A5F"></i>Morning 06:00–18:00</span><span><i style="background:#4FA8E0"></i>Evening 13:00–22:00</span><span><i style="background:#FFF8EC;border:1px solid #F0C27A"></i>On one floor more than 15 min</span></div>
-      <div class="tk-bld" id="tkBld"></div></div>
+      <div class="tk-bldw"><div class="tk-bld" id="tkBld"></div><div class="tk-pins" id="tkPins"><div class="tk-shaft" id="tkShaft"></div></div></div></div>
     <div style="display:grid;gap:18px">
       <div class="tk-card"><h3>Runners</h3><p class="h3s">10 runners · two overlapping shifts (13:00–18:00 all on duty)</p><div style="overflow:auto"><table class="tk-tbl" id="tkTbl"></table></div></div>
       <div class="tk-card"><h3>Recent check-ins</h3><p class="h3s">Floor taps by runners</p><div class="tk-log" id="tkLog"></div></div>
@@ -4714,10 +4851,10 @@ function renderMenu(){
     <section class="cat" id="cat-${ci}">
       <header class="course-h"><span class="num">${ROMAN[ci]}</span><div><h3>${c.cat}</h3><span class="ar">${c.ar}</span></div><span class="rule"></span><small>Select one</small></header>
       <div class="grid">${c.items.map((f,i)=>`
-        <div class="food ${sel[c.cat]===i?'sel':''} ${dOk(c.cat,i)?'':'locked'} ${dRec(c.cat,i)?'rec':''}" role="button" tabindex="0" style="animation-delay:${(k++)*55}ms" onclick="pick('${c.cat}',${i},this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" aria-pressed="${sel[c.cat]===i}">
+        <div class="food ${sel[c.cat]===i?'sel':''} ${dOk(c.cat,i)&&!f.off?'':'locked'} ${dRec(c.cat,i)?'rec':''}" role="button" tabindex="0" style="animation-delay:${(k++)*55}ms" onclick="pick('${c.cat}',${i},this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" aria-pressed="${sel[c.cat]===i}">
           <div class="ph"><img src="${f.img}" alt="${f.n}" loading="lazy" decoding="async" onload="this.classList.add('ok')" data-alt="${f.alt||''}" onerror="imgFail(this)"><div class="emoji">${f.e}</div><span class="tag">${f.tag}</span>
             <span class="tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></span>
-            <button class="view" onclick="event.stopPropagation();openDish(${ci},${i})">View dish</button>${dRec(c.cat,i)?'<span class="ribbon">✦ Dietitian’s choice</span>':''}${dOk(c.cat,i)?'':'<div class="lock">Not on your diet plan<span class="ar">غير مناسب لنظامك الغذائي</span></div>'}</div>
+            <button class="view" onclick="event.stopPropagation();openDish(${ci},${i})">View dish</button>${dRec(c.cat,i)?'<span class="ribbon">✦ Dietitian’s choice</span>':''}${f.off?'<div class="lock">Not available today<span class="ar">غير متوفر اليوم</span></div>':''}${dOk(c.cat,i)||f.off?'':'<div class="lock">Not on your diet plan<span class="ar">غير مناسب لنظامك الغذائي</span></div>'}</div>
           <div class="fd"><b>${f.n}</b><span class="ar">${f.ar}</span>
             <p class="desc">${f.d}</p>
             <div class="meta"><span>${f.v[0]} kcal · ${f.v[1]} g carbs · ${f.v[2]} g protein</span><span class="pick">${sel[c.cat]===i?'Selected':'Select'}</span></div></div>
@@ -4751,6 +4888,7 @@ function openDish(ci, i){
   $('dishModal').classList.remove('hidden');
 }
 function pick(cat, i, el){
+  const ff = (MENU.find(c=>c.cat===cat)||{items:[]}).items[i]; if(ff && ff.off){ toast('Sorry, this dish is not available today'); return; }
   if(!dOk(cat,i)){ toast('Your dietitian has not included this dish today'); return; }
   sel[cat] = i;
   el.parentElement.querySelectorAll('.food').forEach((b,j)=>{b.classList.toggle('sel', j===i); b.setAttribute('aria-pressed', j===i); const pk=b.querySelector('.pick'); if(pk) pk.textContent = j===i?'Selected':'Select';});
@@ -4840,7 +4978,7 @@ function renderTracker(){
       const tm = T[i] && (i<=idx) ? `<time>${fmtT(T[i])}</time>` : '';
       const est = !done && i===3 && idx<=3 ? `<span class="eta">Estimated arrival ${eta}</span>` : '';
       return `<li class="${st}"><span class="dt">${st==='done'?'✓':''}</span><div class="tx"><b>${n}</b>${tm}<span class="ar" dir="rtl">${ar}</span>${d?`<p>${d}</p>`:''}${est}</div></li>`; }).join('')}</ol>`;
-  if(o.status==='OUT') t.insertAdjacentHTML('beforeend', ptkHTML(o));
+  if(o.status==='OUT'){ t.insertAdjacentHTML('beforeend', ptkHTML(o)); ptkAnimate(t); }
   if(!done) t.insertAdjacentHTML('beforeend', `<button class="rt-btn lt" onclick="rtPatient()"><span class="rt-ic">🚶</span>Track my tray runner · تتبع الصينية</button>`);
   if(done) t.insertAdjacentHTML('beforeend', o.fb
     ? `<div class="fb-done"><span class="stx" style="--p:${o.fb.stars*20}%">★★★★★</span>Thank you for your feedback</div>`
@@ -5096,7 +5234,8 @@ const PATIENTS = [
   {room:'215', bed:'A', name:'Demo Patient 4', diet:'Soft Texture',         allergy:'Tree nuts'},
   {room:'421', bed:'B', name:'Demo Patient 5', diet:'Regular',              allergy:'None recorded'}];
 const PLAN = {}, DRAFT = {};
-let dtRoom = '312';
+let dtRoom = null; // start with the patient form: room, MRN, name, then the menu
+let dtF = {floor:'', room:'', bed:'', mrn:'', name:'', diet:'', allergy:''}, dtErr = {};
 const BEDSIDE = '312';
 const dOk  = (cat,i) => { const p = PLAN[BEDSIDE]; if(!p) return true;
   if(p.meal===meal) return p.allowed[cat].includes(i);
@@ -5142,28 +5281,29 @@ function renderDietitian(){
   if(!$('dtList')) return;
   const rv = orders.filter(o=>o.flag && o.status!=='DELIVERED');
   $('rcount').textContent = rv.length || '';
-  $('dtList').innerHTML = PATIENTS.map(pt=>`<div class="pt ${dtRoom===pt.room?'on':''}" onclick="dtRoom='${pt.room}';renderDietitian()">
-      <div class="rmx">${pt.room}<small>Bed ${pt.bed}</small></div><div><b>${pt.name}</b><span>${pt.diet}</span></div>${dtStatus(pt)}</div>`).join('');
+  $('dtList').innerHTML = `<button class="dt-add ${dtRoom?'':'on'}" onclick="dtNew()">+ New patient · room, MRN, name</button>` + PATIENTS.map(pt=>`<div class="pt ${dtRoom===pt.room?'on':''}" onclick="dtRoom='${pt.room}';renderDietitian()">
+      <div class="rmx">${esc(String(pt.room).split(' · ')[0])}<small>${pt.bed?'Bed '+pt.bed:esc(String(pt.room).split(' · ')[1]||'')}</small></div><div><b>${esc(pt.name)}</b><span>${pt.mrn?'MRN '+esc(pt.mrn)+' · ':''}${pt.diet}</span></div>${dtStatus(pt)}</div>`).join('');
   $('rvN').innerHTML = rv.length ? `<em>${rv.length}</em>` : '';
   $('dtReview').innerHTML = rv.length ? rv.map(o=>`<div class="rv"><div class="r1"><b>Room ${o.room}-${o.bed} · #${o.id}</b><span>${o.diet}</span></div>
       <small>Carbs ${o.nut[1]} g · Sodium ${o.nut[4]} mg — above meal guide</small>
       <div style="font-size:12px;color:var(--muted);margin-top:4px">${o.items.map(x=>x.n).join(' · ')}</div>
       <button onclick="dtApprove(${o.id})">✓ Review &amp; approve</button></div>`).join('')
     : '<div class="rv-empty">No orders need review right now.</div>';
+  if(!dtRoom || !PATIENTS.find(x=>x.room===dtRoom)){ dtRoom = null; dtFormRender(); movePill(); return; }
   const pt = PATIENTS.find(x=>x.room===dtRoom), d = draft(dtRoom);
   const recItems = MENU.map(c=>d.rec[c.cat]!=null ? c.items[d.rec[c.cat]] : null);
   const tot = recItems.reduce((s,f)=>f ? s.map((n,i)=>n+f.v[i]) : s, [0,0,0,0,0,0,0]);
   const T = [[tot[0],'kcal',650],[tot[1],'Carbs g',60],[tot[4],'Sodium mg',800],[tot[5],'Potassium mg',1200]];
   $('dtBuilder').innerHTML = `
     <div class="bld-h">
-      <div class="big">${pt.room}<small>-${pt.bed}</small></div>
-      <div class="who"><b>${pt.name}</b><div class="chips"><span class="chip">${pt.diet}</span><span class="chip warn">Allergies: ${pt.allergy}</span></div></div>
-      <div class="acts"><button class="btn rule" onclick="DRAFT['${pt.room}']=applyRules('${pt.room}');renderDietitian();toast('Diet rules applied for Room ${pt.room}')">✨ Apply diet rules</button></div>
+      <div class="big">${esc(String(pt.room).split(' · ')[0])}<small>${pt.bed?'-'+pt.bed:String(pt.room).includes(' · ')?' · '+esc(String(pt.room).split(' · ')[1]):''}</small></div>
+      <div class="who"><b>${esc(pt.name)}</b><div class="chips">${pt.mrn?`<span class="chip mrn">MRN ${esc(pt.mrn)}</span>`:''}<span class="chip">${pt.diet}</span><span class="chip warn">Allergies: ${esc(pt.allergy)}</span></div></div>
+      <div class="acts"><button class="chg" onclick="dtNew()">↺ Change patient</button><button class="btn rule" onclick="DRAFT['${pt.room}']=applyRules('${pt.room}');renderDietitian();toast('Diet rules applied for Room ${pt.room}')">✨ Apply diet rules</button></div>
     </div>
     ${MENU.map((c,ci)=>`<div class="dt-course"><h5>${ROMAN[ci]}. ${c.cat} <span class="ar">${c.ar}</span><small>${d.allowed[c.cat].length} of ${c.items.length} allowed</small></h5>
       <div class="dt-items">${c.items.map((f,i)=>{ const on = d.allowed[c.cat].includes(i), rc = d.rec[c.cat]===i;
         return `<div class="dt-item ${on?'':'off'} ${rc?'rec':''}"><div class="th">${pic(f)}</div>
-          <div><b>${f.n}</b><div class="nm">${f.v[0]} kcal · <span class="${f.v[1]>25?'hi':''}">${f.v[1]} g carbs</span><br><span class="${f.v[4]>250?'hi':''}">Na ${f.v[4]}</span> · <span class="${f.v[5]>350?'hi':''}">K ${f.v[5]}</span> · P ${f.v[6]} mg</div></div>
+          <div><b>${f.n}</b>${f.off?' <span class="hi">· not available today</span>':''}<div class="nm">${f.v[0]} kcal · <span class="${f.v[1]>25?'hi':''}">${f.v[1]} g carbs</span><br><span class="${f.v[4]>250?'hi':''}">Na ${f.v[4]}</span> · <span class="${f.v[5]>350?'hi':''}">K ${f.v[5]}</span> · P ${f.v[6]} mg</div></div>
           <div class="ctl"><label class="sw" title="Allowed on this diet"><input type="checkbox" ${on?'checked':''} onchange="dtToggle('${c.cat}',${i})"><i></i></label>
           <button class="star ${rc?'on':''}" ${on?'':'disabled'} onclick="dtRec('${c.cat}',${i})">${rc?'★ Recommended':'☆ Recommend'}</button></div></div>`}).join('')}</div></div>`).join('')}
     <div class="bld-foot">
@@ -5181,6 +5321,61 @@ function renderDietitian(){
   movePill();
   const d2 = $('dtBuilder').querySelector('textarea'); if(d2 && document.activeElement!==d2) d2.value = d.note || '';
 }
+
+/* --- dietitian: new patient form (room → MRN → name → menu) --- */
+function dtNew(){ dtRoom = null; dtF = {floor:'', room:'', bed:'', mrn:'', name:'', diet:'', allergy:''}; dtErr = {}; renderDietitian(); $('dtBuilder').scrollIntoView({behavior:'smooth', block:'start'}); }
+function dtRoomOpts(){
+  const f = LP_FLOORS.find(x=>x.id===dtF.floor); if(!f) return '<option value="">Choose the floor first</option>';
+  return '<option value="">Choose room</option>' + f.areas.map(a=>`<optgroup label="${esc(a.n)}">${a.rooms.map(r=>`<option value="${r.id}" ${dtF.room===r.id?'selected':''}>${esc(r.desk ? a.n+' · reception' : r.label)}</option>`).join('')}</optgroup>`).join('');
+}
+function dtRoomCard(){
+  const hit = dtF.room && lpFind(dtF.room); if(!hit) return '<div class="dtn-room empty">The room you choose shows here</div>';
+  const L = lpMake(...hit); return `<div class="dtn-room"><b>${esc(L.short.split(' · ')[0].replace('Room ',''))}${dtF.bed?'-'+dtF.bed:''}</b><span>${esc(L.where)}</span></div>`;
+}
+function dtFormRender(){
+  const e = k => dtErr[k] ? `<span class="err">${dtErr[k]}</span>` : '<span class="err"></span>';
+  const done = [!!dtF.room, dtF.mrn.trim().length>=4 && dtF.name.trim().length>=3];
+  $('dtBuilder').innerHTML = `<div class="dtn">
+    <div class="dtn-k">New patient · مريض جديد</div><h3>Which patient is this menu for?</h3>
+    <p class="lead">Choose the room, enter the patient's MRN and name, then plan the ${MEALS[meal].label.toLowerCase()} menu.</p>
+    <div class="dtn-steps"><span class="on"><i>1</i>Room</span><span class="${done[0]?'on':''}"><i>2</i>MRN &amp; name</span><span class="${done[0]&&done[1]?'on':''}"><i>3</i>Menu</span></div>
+    <div class="dtn-sec">1 · Room</div>
+    <div class="dtn-g">
+      <label>Floor <small>الطابق</small><select id="dtnF" class="${dtErr.room&&!dtF.floor?'bad':''}" onchange="dtF.floor=this.value;dtF.room='';dtFormRender()"><option value="">Choose floor</option>${LP_FLOORS.map(f=>`<option value="${f.id}" ${dtF.floor===f.id?'selected':''}>${esc(f.n)}</option>`).join('')}</select></label>
+      <label>Room <small>رقم الغرفة</small><select id="dtnR" class="${dtErr.room?'bad':''}" onchange="dtF.room=this.value;delete dtErr.room;dtFormRender()" ${dtF.floor?'':'disabled'}>${dtRoomOpts()}</select>${e('room')}</label>
+      <label>Bed <small>السرير</small><select onchange="dtF.bed=this.value;dtFormRender()"><option value="">—</option>${['A','B'].map(b=>`<option ${dtF.bed===b?'selected':''}>${b}</option>`).join('')}</select></label>
+    </div>
+    ${dtRoomCard()}
+    <div class="dtn-sec">2 · Patient</div>
+    <div class="dtn-g2">
+      <label>MRN <small>الرقم الطبي</small><input id="dtnM" inputmode="numeric" autocomplete="off" placeholder="e.g. 400120" value="${esc(dtF.mrn)}" class="${dtErr.mrn?'bad':''}" oninput="dtF.mrn=this.value;this.classList.remove('bad');this.nextElementSibling.textContent=''">${e('mrn')}</label>
+      <label>Patient name <small>اسم المريض</small><input id="dtnN" autocomplete="off" placeholder="Full name" value="${esc(dtF.name)}" class="${dtErr.name?'bad':''}" oninput="dtF.name=this.value;this.classList.remove('bad');this.nextElementSibling.textContent=''">${e('name')}</label>
+    </div>
+    <div class="dtn-g2">
+      <label>Diet order <small>النظام الغذائي</small><select id="dtnD" class="${dtErr.diet?'bad':''}" onchange="dtF.diet=this.value;this.classList.remove('bad');this.nextElementSibling.textContent=''"><option value="">Choose diet</option>${DIETS.map(d=>`<option ${dtF.diet===d?'selected':''}>${d}</option>`).join('')}</select>${e('diet')}</label>
+      <label>Allergies <small>الحساسية</small><input placeholder="None recorded" value="${esc(dtF.allergy)}" oninput="dtF.allergy=this.value"><span class="err"></span></label>
+    </div>
+    <div class="dtn-go"><p>Diet rules are applied automatically on the next screen. You can then allow, block and recommend each dish.</p><button onclick="dtStart()">Continue to menu →</button></div>
+  </div>`;
+}
+function dtStart(){
+  dtErr = {};
+  if(!dtF.room) dtErr.room = 'Choose the floor and room';
+  if(dtF.mrn.trim().length < 4) dtErr.mrn = 'Enter the MRN (at least 4 characters)';
+  if(dtF.name.trim().length < 3) dtErr.name = 'Enter the patient name';
+  if(!dtF.diet) dtErr.diet = 'Choose the diet order';
+  if(Object.keys(dtErr).length){ dtFormRender(); return; }
+  const [f,a,r] = lpFind(dtF.room), L = lpMake(f,a,r), pr = /^\d+$/.test(r.label);
+  const room = pr ? r.label : `${r.desk ? a.n.replace(/ Clinics?$/,'') : r.label} · ${lpTag(f)}`;
+  const pt = {room, bed:dtF.bed, name:dtF.name.trim(), mrn:dtF.mrn.trim(), diet:dtF.diet, allergy:dtF.allergy.trim() || 'None recorded', where:L.where};
+  const i = PATIENTS.findIndex(x=>x.room===room);
+  if(i>-1){ PATIENTS.splice(i,1); delete DRAFT[room]; delete PLAN[room]; }
+  PATIENTS.unshift(pt); dtRoom = room; DRAFT[room] = applyRules(room);
+  log(`Dietitian opened a menu for ${pr?'Room '+room:room} · MRN ${pt.mrn}`);
+  renderDietitian(); toast(`Diet rules applied · ${pt.name}, ${pr?'Room '+room:room}`);
+  $('dtBuilder').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
 function dtToggle(cat, i){
   const d = draft(dtRoom), a = d.allowed[cat];
   if(a.includes(i)){ a.splice(a.indexOf(i),1); if(d.rec[cat]===i) d.rec[cat] = a.length ? a[0] : null; }
@@ -5209,7 +5404,7 @@ function dtOrder(){
   const pt = PATIENTS.find(x=>x.room===dtRoom);
   const items = MENU.map(c=>({cat:c.cat, ...c.items[d.rec[c.cat]]}));
   const nut = items.reduce((s,x)=>s.map((n,i)=>n+x.v[i]),[0,0,0,0,0,0,0]);
-  const o = makeOrder({meal, patient:pt.name, room:pt.room, bed:pt.bed, diet:pt.diet, items:items.map(x=>({cat:x.cat,n:x.n})), nut,
+  const o = makeOrder({meal, patient:pt.name, mrn:pt.mrn||'', where:pt.where||'', room:pt.room, bed:pt.bed, diet:pt.diet, items:items.map(x=>({cat:x.cat,n:x.n})), nut,
     due: Date.now()+30*MIN, asap:true, byDiet:true, approved:true, mine: pt.room===BEDSIDE});
   orders.unshift(o); if(o.mine) myOrder = o.id;
   beep(); toast(`Order #${o.id} placed for Room ${pt.room} · sent to kitchen`);
@@ -5434,11 +5629,12 @@ function renderScMine(){
 function renderScMenu(){
   $('scCats').innerHTML = SC_MENU.map((c,i)=>`<button class="${scCat===i?'on':''}" onclick="scCat=${i};renderScMenu();document.getElementById('scc-${i}').scrollIntoView({behavior:'smooth',block:'start'})">${c.cat}</button>`).join('');
   $('scMenu').innerHTML = SC_MENU.map((c,ci)=>`<section class="sc-sec" id="scc-${ci}"><header class="course-h"><span class="num">${ROMAN[ci]||ci+1}</span><div><h3>${c.cat}</h3><span class="ar">${c.ar}</span></div><span class="rule"></span></header>
-    <div class="sc-grid">${c.items.map(f=>{ const q = cart[f.id]||0;
-      return `<div class="sci ${q?'in':''}"><div class="sci-ic">${f.e}</div><div class="sci-tx"><b>${f.n}</b><span class="ar">${f.ar}</span><small>${f.k} kcal</small></div>
-        <div class="sci-r"><div class="sci-p">${f.p.toFixed(3)} <small>KWD</small></div>${q?`<div class="qty"><button onclick="scAdd('${f.id}',-1)">−</button><b>${q}</b><button onclick="scAdd('${f.id}',1)">+</button></div>`:`<button class="sci-add" onclick="scAdd('${f.id}',1)">+ Add</button>`}</div></div>`}).join('')}</div></section>`).join('');
+    <div class="sc-grid">${c.items.filter(f=>!f.meals || f.meals.includes(cafeMealNow())).map(f=>{ const q = cart[f.id]||0;
+      return `<div class="sci ${q?'in':''} ${f.off?'off':''}"><div class="sci-ic">${f.img?`<img src="${f.img}" alt="">`:f.e}</div><div class="sci-tx"><b>${f.n}</b><span class="ar">${f.ar}</span><small>${f.k} kcal</small></div>
+        <div class="sci-r"><div class="sci-p">${f.p.toFixed(3)} <small>KWD</small></div>${f.off?'<span class="sci-sold">Sold out</span>':q?`<div class="qty"><button onclick="scAdd('${f.id}',-1)">−</button><b>${q}</b><button onclick="scAdd('${f.id}',1)">+</button></div>`:`<button class="sci-add" onclick="scAdd('${f.id}',1)">+ Add</button>`}</div></div>`}).join('')}</div></section>`).join('');
 }
 function scAdd(id, d){
+  if(d>0 && (SC_ITEM(id)||{}).off){ toast('Sorry, this item is sold out'); return; }
   cart[id] = Math.max(0, (cart[id]||0) + d); if(!cart[id]) delete cart[id];
   if(d>0) beep(1200);
   renderScMenu(); renderScCart();
@@ -5508,7 +5704,7 @@ function scAdvance(id){
   o.status = SC_STATUS[i+1];
   if(o.status==='READY'){ o.readyAt = Date.now(); if(o.email && !o.readySent){ o.readySent = true; mailSend(o,'ready'); } beep(1046); setTimeout(()=>beep(1318),150);
     toast(`☕ ${o.code} ${o.type==='dine'?'— table ready for '+o.name:'ready for collection · '+o.name}`); }
-  if(o.status==='DONE') o.doneAt = Date.now();
+  if(o.status==='DONE'){ o.doneAt = Date.now(); if(o.email && !o.thanksSent){ o.thanksSent = true; mailSend(o,'thanks'); } }
   renderStaff();
 }
 function scTicket(id){ const o = sOrders.find(x=>x.id===id); if(!o) return; $('ticket').innerHTML = scTicketHTML(o); $('ticketModal').classList.remove('hidden'); }
@@ -5604,11 +5800,12 @@ function switchView(v){
   if(v==='track'){ if(!orders.filter(o=>!o.mine).length) seedDemo(); setTimeout(renderTrack, 0); }
   if(v==='delivery') setTimeout(renderTqPhone, 0);
   if(v==='nurse') setTimeout(renderNurse, 0);
+  if(v==='menu') setTimeout(renderMenuMgr, 0);
   if(v==='reports'){ if(!orders.filter(o=>!o.mine).length) seedDemo(); if(!sOrders.length){ seeding = true; scSimulate(4); seeding = false; $('toasts').innerHTML=''; } setTimeout(renderReports, 0); }
   document.querySelectorAll('.uchip [data-uv]').forEach(b=>b.classList.toggle('gold', b.dataset.uv===v));
   document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('active', b.dataset.view===v));
   movePill();
-  ['patient','kitchen','tv','delivery','diet','staff','users','reports','track','nurse'].forEach(x=>$(x+'View').classList.toggle('hidden', v!==x));
+  ['patient','kitchen','tv','delivery','diet','staff','users','reports','track','nurse','menu'].forEach(x=>$(x+'View').classList.toggle('hidden', v!==x));
   document.body.classList.toggle('kds', v==='kitchen' || v==='tv');
   document.body.classList.toggle('dlv', v==='delivery');
   const ft = document.querySelector('body > footer'); if(ft) ft.style.display = ['track','nurse','reports','users'].includes(v) ? 'none' : '';
@@ -5629,12 +5826,12 @@ function switchView(v){
    in the hospital database, passwords hashed on the server (bcrypt/Argon2), never in the browser. */
 let LOC_ASKED = false, STAFF_ONLY = false, SESSION = null, lgTab = 'ms', lgStep = 'start', lgPending = null, usLastCred = null;
 const ROLES = {
-  manager:   {label:'Hospitality Manager', ar:'مدير الضيافة',   src:'m365',  views:['patient','kitchen','staff','diet','delivery','tv','reports','track','nurse','users']},
+  manager:   {label:'Hospitality Manager', ar:'مدير الضيافة',   src:'m365',  views:['patient','kitchen','staff','diet','delivery','tv','reports','track','nurse','menu','users']},
   dietitian: {label:'Dietitian',           ar:'أخصائي التغذية', src:'m365',  views:['diet','nurse','tv','reports','track']},
   nurse:     {label:'Nurse',               ar:'ممرض / ممرضة',   src:'local', views:['nurse']},
-  itadmin:   {label:'IT Administrator',    ar:'مسؤول تقنية المعلومات', src:'m365', views:['users','nurse','track']},
+  itadmin:   {label:'IT Administrator',    ar:'مسؤول تقنية المعلومات', src:'m365', views:['users','menu','nurse','track']},
   hstaff:    {label:'Hospital staff',      ar:'موظف',           src:'m365',  views:['staff']},
-  supervisor:{label:'Kitchen supervisor',  ar:'مشرف المطبخ',    src:'local', views:['kitchen','staff','delivery','tv','track']},
+  supervisor:{label:'Kitchen supervisor',  ar:'مشرف المطبخ',    src:'local', views:['kitchen','staff','delivery','tv','track','menu']},
   kitchen:   {label:'Kitchen staff',       ar:'موظف المطبخ',    src:'local', views:['kitchen','staff','tv']},
   runner:    {label:'Tray runner',         ar:'موظف التوصيل',   src:'local', views:['delivery']},
   patient:   {label:'Patient',             ar:'مريض',           src:'none',  views:['patient']},
@@ -5866,10 +6063,27 @@ async function authInit(){
 
 /* ===== DELIVERY LOCATION PICKER =====
    The patient (or nurse) picks floor → clinic → room on the tablet; the room is then used for every order. */
-const LP_FLOORS = [{"id": "GF", "n": "Ground Floor", "ar": "الطابق الأرضي", "b": "G", "areas": [{"n": "Emergency Clinic", "ar": "الطوارئ", "ic": "🚑", "rooms": [{"id": "GFF-ER-1", "label": "ER 1", "n": 1}, {"id": "GFF-ER-2", "label": "ER 2", "n": 2}, {"id": "GFF-ER-3", "label": "ER 3", "n": 3}, {"id": "GFF-ER-4", "label": "ER 4", "n": 4}]}, {"n": "Radiology Clinic", "ar": "الأشعة", "ic": "🩻", "rooms": [{"id": "GFF-RD-1", "label": "RD 1", "n": 1}, {"id": "GFF-RD-2", "label": "RD 2", "n": 2}, {"id": "GFF-RD-3", "label": "RD 3", "n": 3}]}]}, {"id": "1", "n": "First Floor", "ar": "الطابق الأول", "b": "1", "areas": [{"n": "Physiotherapy", "ar": "العلاج الطبيعي", "ic": "🦵", "rooms": [{"id": "1F-PHY-1", "label": "PHY 1", "n": 1}, {"id": "1F-PHY-2", "label": "PHY 2", "n": 2}, {"id": "1F-PHY-3", "label": "PHY 3", "n": 3}]}, {"n": "OPD Clinics", "ar": "العيادات الخارجية", "ic": "🩺", "rooms": [{"id": "1F-OPD", "label": "Clinic reception", "n": "Desk", "desk": true}], "desk": true}]}, {"id": "2", "n": "Second Floor", "ar": "الطابق الثاني", "b": "2", "areas": [{"n": "IVF Clinic", "ar": "عيادة أطفال الأنابيب", "ic": "🧬", "rooms": [{"id": "2F-IVF-1", "label": "IVF 1", "n": 1}, {"id": "2F-IVF-2", "label": "IVF 2", "n": 2}, {"id": "2F-IVF-3", "label": "IVF 3", "n": 3}, {"id": "2F-IVF-4", "label": "IVF 4", "n": 4}, {"id": "2F-IVF-5", "label": "IVF 5", "n": 5}]}]}, {"id": "3", "n": "Third Floor", "ar": "الطابق الثالث", "b": "3", "areas": [{"n": "Operation Theatre", "ar": "غرف العمليات", "ic": "🏥", "rooms": [{"id": "3F-OT-1", "label": "OT 1", "n": 1}, {"id": "3F-OT-2", "label": "OT 2", "n": 2}, {"id": "3F-OT-3", "label": "OT 3", "n": 3}, {"id": "3F-OT-4", "label": "OT 4", "n": 4}, {"id": "3F-OT-5", "label": "OT 5", "n": 5}]}, {"n": "Day Surgery", "ar": "جراحة اليوم الواحد", "ic": "🛏️", "rooms": [{"id": "3F-DS-1", "label": "DS 1", "n": 1}, {"id": "3F-DS-2", "label": "DS 2", "n": 2}, {"id": "3F-DS-3", "label": "DS 3", "n": 3}]}]}, {"id": "4", "n": "Fourth Floor", "ar": "الطابق الرابع", "b": "4", "areas": [{"n": "Operation Theatre", "ar": "غرف العمليات", "ic": "🏥", "rooms": [{"id": "4F-OT-1", "label": "OT 1", "n": 1}, {"id": "4F-OT-2", "label": "OT 2", "n": 2}, {"id": "4F-OT-3", "label": "OT 3", "n": 3}, {"id": "4F-OT-4", "label": "OT 4", "n": 4}, {"id": "4F-OT-5", "label": "OT 5", "n": 5}]}]}, {"id": "5", "n": "Fifth Floor", "ar": "الطابق الخامس", "b": "5", "areas": [{"n": "OPD Clinics", "ar": "العيادات الخارجية", "ic": "🩺", "rooms": [{"id": "5F-OPD", "label": "Clinic reception", "n": "Desk", "desk": true}], "desk": true}]}, {"id": "6", "n": "Sixth Floor", "ar": "الطابق السادس", "b": "6", "areas": [{"n": "OPD Clinics", "ar": "العيادات الخارجية", "ic": "🩺", "rooms": [{"id": "6F-OPD", "label": "Clinic reception", "n": "Desk", "desk": true}], "desk": true}]}, {"id": "7", "n": "Seventh Floor", "ar": "الطابق السابع", "b": "7", "areas": [{"n": "Patient Rooms", "ar": "غرف المرضى", "ic": "🛏️", "rooms": [{"id": "701", "label": "701", "n": "701"}, {"id": "702", "label": "702", "n": "702"}, {"id": "703", "label": "703", "n": "703"}, {"id": "704", "label": "704", "n": "704"}, {"id": "705", "label": "705", "n": "705"}, {"id": "706", "label": "706", "n": "706"}, {"id": "707", "label": "707", "n": "707"}, {"id": "708", "label": "708", "n": "708"}, {"id": "709", "label": "709", "n": "709"}, {"id": "710", "label": "710", "n": "710"}]}]}, {"id": "8", "n": "Eighth Floor", "ar": "الطابق الثامن", "b": "8", "areas": [{"n": "Patient Rooms", "ar": "غرف المرضى", "ic": "🛏️", "rooms": [{"id": "801", "label": "801", "n": "801"}, {"id": "802", "label": "802", "n": "802"}, {"id": "803", "label": "803", "n": "803"}, {"id": "804", "label": "804", "n": "804"}, {"id": "805", "label": "805", "n": "805"}, {"id": "806", "label": "806", "n": "806"}, {"id": "807", "label": "807", "n": "807"}, {"id": "808", "label": "808", "n": "808"}, {"id": "809", "label": "809", "n": "809"}, {"id": "810", "label": "810", "n": "810"}]}]}, {"id": "9", "n": "Ninth Floor", "ar": "الطابق التاسع", "b": "9", "areas": [{"n": "Patient Rooms", "ar": "غرف المرضى", "ic": "🛏️", "rooms": [{"id": "901", "label": "901", "n": "901"}, {"id": "902", "label": "902", "n": "902"}, {"id": "903", "label": "903", "n": "903"}, {"id": "904", "label": "904", "n": "904"}, {"id": "905", "label": "905", "n": "905"}, {"id": "906", "label": "906", "n": "906"}, {"id": "907", "label": "907", "n": "907"}, {"id": "908", "label": "908", "n": "908"}, {"id": "909", "label": "909", "n": "909"}, {"id": "910", "label": "910", "n": "910"}]}]}, {"id": "10", "n": "Tenth Floor", "ar": "الطابق العاشر", "b": "10", "areas": [{"n": "Patient Rooms", "ar": "غرف المرضى", "ic": "🛏️", "rooms": [{"id": "1001", "label": "1001", "n": "1001"}, {"id": "1003", "label": "1003", "n": "1003"}, {"id": "1004", "label": "1004", "n": "1004"}, {"id": "1005", "label": "1005", "n": "1005"}, {"id": "1008", "label": "1008", "n": "1008"}]}]}];
+const LP_FLOORS = [{"id": "GF", "n": "Ground Floor", "ar": "الطابق الأرضي", "b": "G", "areas": [{"n": "Emergency Clinic", "ar": "الطوارئ", "ic": "🚑", "rooms": [{"id": "GFF-ER-1", "label": "ER 1", "n": 1}, {"id": "GFF-ER-2", "label": "ER 2", "n": 2}, {"id": "GFF-ER-3", "label": "ER 3", "n": 3}, {"id": "GFF-ER-4", "label": "ER 4", "n": 4}]}, {"n": "Radiology Clinic", "ar": "الأشعة", "ic": "🩻", "rooms": [{"id": "GFF-RD-1", "label": "RD 1", "n": 1}, {"id": "GFF-RD-2", "label": "RD 2", "n": 2}, {"id": "GFF-RD-3", "label": "RD 3", "n": 3}]}]}, {"id": "1", "n": "First Floor", "ar": "الطابق الأول", "b": "1", "areas": [{"n": "Physiotherapy", "ar": "العلاج الطبيعي", "ic": "🦵", "rooms": [{"id": "1F-PHY-1", "label": "PHY 1", "n": 1}, {"id": "1F-PHY-2", "label": "PHY 2", "n": 2}, {"id": "1F-PHY-3", "label": "PHY 3", "n": 3}]}, {"n": "OPD Clinics", "ar": "العيادات الخارجية", "ic": "🩺", "rooms": [{"id": "1F-OPD", "label": "Clinic reception", "n": "Desk", "desk": true}], "desk": true}]}, {"id": "2", "n": "Second Floor", "ar": "الطابق الثاني", "b": "2", "areas": [{"n": "IVF Clinic", "ar": "عيادة أطفال الأنابيب", "ic": "🧬", "rooms": [{"id": "2F-IVF-1", "label": "IVF 1", "n": 1}, {"id": "2F-IVF-2", "label": "IVF 2", "n": 2}, {"id": "2F-IVF-3", "label": "IVF 3", "n": 3}, {"id": "2F-IVF-4", "label": "IVF 4", "n": 4}, {"id": "2F-IVF-5", "label": "IVF 5", "n": 5}]}]}, {"id": "3", "n": "Third Floor", "ar": "الطابق الثالث", "b": "3", "areas": [{"n": "Operation Theatre", "ar": "غرف العمليات", "ic": "🏥", "rooms": [{"id": "3F-OT-1", "label": "OT 1", "n": 1}, {"id": "3F-OT-2", "label": "OT 2", "n": 2}, {"id": "3F-OT-3", "label": "OT 3", "n": 3}, {"id": "3F-OT-4", "label": "OT 4", "n": 4}, {"id": "3F-OT-5", "label": "OT 5", "n": 5}]}, {"n": "Day Surgery", "ar": "جراحة اليوم الواحد", "ic": "🛏️", "rooms": [{"id": "3F-DS-1", "label": "DS 1", "n": 1}, {"id": "3F-DS-2", "label": "DS 2", "n": 2}, {"id": "3F-DS-3", "label": "DS 3", "n": 3}]}]}, {"id": "4", "n": "Fourth Floor", "ar": "الطابق الرابع", "b": "4", "areas": [{"n": "Operation Theatre", "ar": "غرف العمليات", "ic": "🏥", "rooms": [{"id": "4F-OT-1", "label": "OT 1", "n": 1}, {"id": "4F-OT-2", "label": "OT 2", "n": 2}, {"id": "4F-OT-3", "label": "OT 3", "n": 3}, {"id": "4F-OT-4", "label": "OT 4", "n": 4}, {"id": "4F-OT-5", "label": "OT 5", "n": 5}]}]}, {"id": "5", "n": "Fifth Floor", "ar": "الطابق الخامس", "b": "5", "areas": [{"n": "OPD Clinics", "ar": "العيادات الخارجية", "ic": "🩺", "rooms": [{"id": "5F-OPD", "label": "Clinic reception", "n": "Desk", "desk": true}], "desk": true}]}, {"id": "6", "n": "Sixth Floor", "ar": "الطابق السادس", "b": "6", "areas": [{"n": "OPD Clinics", "ar": "العيادات الخارجية", "ic": "🩺", "rooms": [{"id": "6F-OPD", "label": "Clinic reception", "n": "Desk", "desk": true}], "desk": true}]}, {"id": "7", "n": "Seventh Floor", "ar": "الطابق السابع", "b": "7", "areas": [{"n": "Patient Rooms", "ar": "غرف المرضى", "ic": "🛏️", "rooms": [{"id": "701", "label": "701", "n": "701"}, {"id": "702", "label": "702", "n": "702"}, {"id": "703", "label": "703", "n": "703"}, {"id": "704", "label": "704", "n": "704"}, {"id": "705", "label": "705", "n": "705"}, {"id": "706", "label": "706", "n": "706"}, {"id": "707", "label": "707", "n": "707"}, {"id": "708", "label": "708", "n": "708"}, {"id": "709", "label": "709", "n": "709"}, {"id": "710", "label": "710", "n": "710"}, {"id": "711", "label": "711", "n": "711"}, {"id": "712", "label": "712", "n": "712"}, {"id": "713", "label": "713", "n": "713"}, {"id": "714", "label": "714", "n": "714"}, {"id": "715", "label": "715", "n": "715"}, {"id": "716", "label": "716", "n": "716"}, {"id": "717", "label": "717", "n": "717"}, {"id": "718", "label": "718", "n": "718"}, {"id": "719", "label": "719", "n": "719"}, {"id": "720", "label": "720", "n": "720"}]}]}, {"id": "8", "n": "Eighth Floor", "ar": "الطابق الثامن", "b": "8", "areas": [{"n": "Patient Rooms", "ar": "غرف المرضى", "ic": "🛏️", "rooms": [{"id": "801", "label": "801", "n": "801"}, {"id": "802", "label": "802", "n": "802"}, {"id": "803", "label": "803", "n": "803"}, {"id": "804", "label": "804", "n": "804"}, {"id": "805", "label": "805", "n": "805"}, {"id": "806", "label": "806", "n": "806"}, {"id": "807", "label": "807", "n": "807"}, {"id": "808", "label": "808", "n": "808"}, {"id": "809", "label": "809", "n": "809"}, {"id": "810", "label": "810", "n": "810"}, {"id": "811", "label": "811", "n": "811"}, {"id": "812", "label": "812", "n": "812"}, {"id": "813", "label": "813", "n": "813"}, {"id": "814", "label": "814", "n": "814"}, {"id": "815", "label": "815", "n": "815"}, {"id": "816", "label": "816", "n": "816"}, {"id": "817", "label": "817", "n": "817"}, {"id": "818", "label": "818", "n": "818"}, {"id": "819", "label": "819", "n": "819"}, {"id": "820", "label": "820", "n": "820"}, {"id": "821", "label": "821", "n": "821"}, {"id": "822", "label": "822", "n": "822"}, {"id": "823", "label": "823", "n": "823"}, {"id": "824", "label": "824", "n": "824"}]}]}, {"id": "9", "n": "Ninth Floor", "ar": "الطابق التاسع", "b": "9", "areas": [{"n": "Patient Rooms", "ar": "غرف المرضى", "ic": "🛏️", "rooms": [{"id": "901", "label": "901", "n": "901"}, {"id": "902", "label": "902", "n": "902"}, {"id": "903", "label": "903", "n": "903"}, {"id": "904", "label": "904", "n": "904"}, {"id": "905", "label": "905", "n": "905"}, {"id": "906", "label": "906", "n": "906"}, {"id": "907", "label": "907", "n": "907"}, {"id": "908", "label": "908", "n": "908"}, {"id": "909", "label": "909", "n": "909"}, {"id": "910", "label": "910", "n": "910"}, {"id": "911", "label": "911", "n": "911"}, {"id": "912", "label": "912", "n": "912"}]}]}, {"id": "10", "n": "Tenth Floor", "ar": "الطابق العاشر", "b": "10", "areas": [{"n": "Patient Rooms", "ar": "غرف المرضى", "ic": "🛏️", "rooms": [{"id": "1001", "label": "1001", "n": "1001"}, {"id": "1003", "label": "1003", "n": "1003"}, {"id": "1004", "label": "1004", "n": "1004"}, {"id": "1005", "label": "1005", "n": "1005"}, {"id": "1006", "label": "1006", "n": "1006"}, {"id": "1008", "label": "1008", "n": "1008"}]}]}];
 const LOC_DEFAULT = {id:'312', room:'312', bed:'A', short:'Room 312-A', where:'Suite 312 · Bed A'};
 let PT = (()=>{ try{ return JSON.parse(localStorage.getItem('kh-meal-pt')) || {}; }catch(e){ return {}; } })();
 let LOC = (()=>{ try{ return JSON.parse(localStorage.getItem('kh-meal-loc')) || null; }catch(e){ return null; } })() || LOC_DEFAULT;
+/* Patient privacy: after 30 minutes without use, or on a new day, the tablet starts again
+   with no room and no patient (a tablet fixed to a room by its link keeps only the room). */
+const PT_IDLE = 30*60*1000;
+(function(){ let last = 0; try{ last = +localStorage.getItem('kh-meal-last') || 0; }catch(e){}
+  const stale = !last || Date.now()-last > PT_IDLE || new Date(last).toDateString() !== new Date().toDateString();
+  if(stale){ PT = {}; LOC = LOC_DEFAULT; try{ localStorage.removeItem('kh-meal-pt'); localStorage.removeItem('kh-meal-loc'); }catch(e){} }
+})();
+let ptLastTouch = Date.now();
+function ptTouch(){ ptLastTouch = Date.now(); try{ localStorage.setItem('kh-meal-last', String(ptLastTouch)); }catch(e){} }
+ptTouch();
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev, ()=>{ if(Date.now()-ptLastTouch > 15000) ptTouch(); }, {passive:true}));
+setInterval(()=>{ // a tablet left open goes back to the start screen on its own
+  if(MODE!=='patient' || Date.now()-ptLastTouch < PT_IDLE) return;
+  if(orders.some(o=>o.mine && o.status!=='DELIVERED')) return; // keep the tracker while a tray is on its way
+  try{ ['kh-meal-pt','kh-meal-loc','kh-meal-last'].forEach(k=>localStorage.removeItem(k)); }catch(e){}
+  location.reload();
+}, 60000);
 let lpF = null, lpA = null, lpR = null;
 const lpTag = f => f.id==='GF' ? 'GF' : f.id+'F';
 function lpMake(f, a, r){
@@ -6114,6 +6328,7 @@ const MODES = {
   manager:  {tab:'ms', roles:['manager'], view:'patient', title:'Hospitality Manager', ar:'مدير الضيافة', sub:'All screens and staff accounts · Microsoft 365', lead:'Every screen of the meal service, plus kitchen and tray runner accounts. Sign in with your hospital Microsoft 365 account.'},
   kitchen:  {tab:'local', roles:['kitchen','supervisor'], view:'kitchen', title:'Kitchen Display', ar:'شاشة المطبخ', sub:'Kitchen team · username & password', lead:'Incoming tray orders, auto-print and the Staff Café counter. Sign in with the username and password from the Hospitality Manager.'},
   'nurse-station':{tab:'local', roles:['nurse'], view:'nurse', title:'Nurse Station', ar:'محطة التمريض', sub:'Nurses · username & password', lead:'Follow every patient tray on your floor, from the kitchen to the bedside, and see where the tray runner is. Sign in with the username and password from the IT Department.'},
+  'menu':{tab:'local', roles:['supervisor'], view:'menu', title:'Menu Manager', ar:'إدارة القائمة', sub:'Kitchen supervisor · username & password', lead:'Upload dish photos, set prices and switch dishes off when they are not available. Sign in with your kitchen supervisor account.'},
   'it-admin':{tab:'ms', roles:['itadmin'], view:'users', title:'IT Admin · User Accounts', ar:'إدارة الحسابات', sub:'IT Department · Microsoft 365', lead:'Create and manage username and password accounts for nurse stations, kitchen staff and tray runners. Sign in with your hospital Microsoft 365 account.'},
   'runner-map':{tab:'ms', roles:['manager'], view:'track', title:'Runner Map', ar:'تتبع موظفي التوصيل', sub:'Hospitality Manager · Microsoft 365', lead:'See where every tray runner is, floor by floor, from their QR scans. Sign in with your hospital Microsoft 365 account.'},
   reports:  {tab:'ms', roles:['dietitian','manager'], view:'reports', title:'Reports', ar:'التقارير', sub:'Dietitian & Hospitality Manager · Microsoft 365', lead:'Daily and monthly reports for the meal service. Sign in with your hospital Microsoft 365 account.'},
@@ -6248,7 +6463,7 @@ function ptkHTML(o){
   const n = path.length, pct = n>1 ? ci/(n-1)*100 : 100;
   const msg = cur===dest ? ['On your floor now','وصل إلى طابقك'] : cur==='B1' ? ['Leaving the kitchen','يغادر المطبخ'] : order.indexOf(cur)>di ? [`On ${tqName(cur)} · coming down to you`,'في الطريق إليك'] : [`On ${tqName(cur)} · ${di-ci===1?'your floor is next':(di-ci)+' floors to go'}`,'في الطريق إليك'];
   return `<div class="ptk"><div class="ptk-who"><div class="a">${ini(r.name)}</div><div><b>${rtScope==='nurse' ? esc(r.name)+' · tray for Room '+esc(String(o.room).replace(/^Room /,''))+(o.patient?' · '+esc(o.patient):'') : esc(r.name)+' is bringing your tray'+(/^\d+$/.test(String(o.room)) ? ' to Room '+esc(o.room) : '')}</b><small>${msg[0]}</small><div class="ar" dir="rtl">${msg[1]}</div></div></div>
-    <div class="ptk-path"><div class="bar" style="width:calc((100% - 32px) * ${pct/100})"></div>
+    <div class="ptk-path" data-o="${o.id}" data-to="${pct}"><div class="bar" style="width:calc((100% - 32px) * ${pct/100})"></div>
       <div class="ptk-rn" style="left:calc(20px + (100% - 40px) * ${pct/100})">🚶 ${esc(r.name.split(' ')[0])}</div>
       ${path.map((c,i)=>`<div class="ptk-st ${i<ci?'past':''} ${i===ci?'here':''} ${c===dest?'dest':''}"><i>${c===dest?'🛏':c==='B1'?'🍽':c}</i><span>${c===dest?'You':c==='B1'?'Kitchen':i===ci?'Now':'&nbsp;'}</span></div>`).join('')}</div></div>`;
 }
@@ -6321,8 +6536,8 @@ setInterval(()=>{ if(view==='nurse') renderNurse(); }, 5000);
 let rtBack = null, rtScope = null;
 function rtFull(){ if(!canView('track')) return; rtBack = view; switchView('track'); $('tkBack').classList.remove('hidden'); $('tkBack').textContent = '← Back to ' + ({kitchen:'Kitchen', diet:'Dietitian', patient:'Patient Bedside', nurse:'Nurse Station', delivery:'Delivery App', reports:'Reports', tv:'TV', staff:'Staff Café'})[rtBack]; }
 function rtBackGo(){ const v = rtBack; rtBack = null; $('tkBack').classList.add('hidden'); if(v) switchView(v); }
-function rtNurse(){ rtScope = 'nurse'; rtRender(); $('rtModal').classList.add('show'); }
-function rtPatient(){ rtScope = 'patient'; rtRender(); $('rtModal').classList.add('show'); }
+function rtNurse(){ rtScope = 'nurse'; rtRender(); ptkAnimate($('rtBd')); $('rtModal').classList.add('show'); }
+function rtPatient(){ rtScope = 'patient'; rtRender(); ptkAnimate($('rtBd')); $('rtModal').classList.add('show'); }
 function rtClose(){ rtScope = null; $('rtModal').classList.remove('show'); }
 function rtRunnerCard(o){ const h = ptkHTML(o); return h ? `<div class="rt-card">${h}</div>` : ''; }
 function rtRender(){
@@ -6344,7 +6559,7 @@ function rtRender(){
   $('rtBd').innerHTML = `<div class="rt-sec">Coming to ${f} · ${O.length}</div>` + (O.length ? O.map(rtRunnerCard).join('') : '<div class="rt-card rt-none">No trays on the way to this floor right now.</div>')
     + (onFloor.length ? `<div class="rt-sec">Also on ${f} now</div><div class="rt-card ns-run">${onFloor.map(r=>`<div><span class="a">${ini(r.name)}</span><span><b>${esc(r.name)}</b> · ${r.id}<br><small style="color:#2B7BBF;font-weight:700">Checked in ${tqAgo(r.at)}</small></span></div>`).join('')}</div>` : '');
 }
-setInterval(()=>{ if(rtScope) rtRender(); }, 3000);
+setInterval(()=>{ if(rtScope){ rtRender(); ptkAnimate($('rtBd')); } }, 3000);
 
 
 /* ===== STAFF CAFÉ EMAILS =====
@@ -6354,11 +6569,12 @@ setInterval(()=>{ if(rtScope) rtRender(); }, 3000);
 let MAILS = [];
 const MAIL_FROM = 'Kuwait Hospital Staff Café <staffcafe@kuwaithospital.com.kw>';
 function mailSubject(o, k){ return k==='confirm' ? `Order confirmed · ${o.code} · ${o.asap?'ready in about 15 min':'pickup at '+fmtT(o.due)}`
-  : k==='remind' ? `Reminder · your order ${o.code} is ready for pickup at ${fmtT(o.due)}` : `Ready to collect · ${o.code}`; }
+  : k==='remind' ? `Reminder · your order ${o.code} is ready for pickup at ${fmtT(o.due)}` : k==='thanks' ? `Thank you for collecting your order · ${o.code}` : `Ready to collect · ${o.code}`; }
 function mailHTML(o, k){
   const first = esc(String(o.name||'').split(' ')[0] || 'there');
   const head = k==='confirm' ? ['Your order is confirmed','تم تأكيد طلبك', `Thank you, ${first}. The Staff Café team has received your order.`]
     : k==='remind' ? ['Your food will be ready in 15 minutes','طلبك سيكون جاهزاً خلال ١٥ دقيقة', `Hello ${first}, this is a reminder that your order will be ready for pickup at <b>${fmtT(o.due)}</b>.`]
+    : k==='thanks' ? ['Thank you, enjoy your meal','شكراً لك، بالهناء والعافية', `Hello ${first}, thank you for collecting your order from the Staff Café${o.doneAt?' at <b>'+fmtT(o.doneAt)+'</b>':''}. We hope you enjoy it, and we look forward to serving you again.`]
     : ['Your food is ready to collect','طلبك جاهز للاستلام', `Hello ${first}, your order is ready. Please collect it from the Staff Café counter.`];
   const td = 'style="padding:6px 0;font:14px Arial,sans-serif;color:#33415F"';
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:14px;overflow:hidden;font-family:Arial,sans-serif">
@@ -6370,21 +6586,22 @@ function mailHTML(o, k){
     <td style="padding:14px 16px"><div style="font:11px Arial;letter-spacing:1px;color:#5B7FA3">${o.type==='dine'?'SERVED':'PICKUP'}</div><div style="font:800 22px Arial;color:#212A5F">${o.asap?'~ '+fmtT(o.due):fmtT(o.due)}</div></td>
     <td style="padding:14px 16px"><div style="font:11px Arial;letter-spacing:1px;color:#5B7FA3">COLLECTION CODE</div><div style="font:800 22px Arial;color:#2B7BBF;letter-spacing:3px">${o.pin}</div></td></tr></table></td></tr>
   <tr><td style="padding:4px 24px 0"><table width="100%" style="border-collapse:collapse">${o.items.map(l=>`<tr><td ${td}>${l.q} × ${esc(l.n)}</td><td align="right" ${td}>${KWD(l.p*l.q)}</td></tr>`).join('')}
-    <tr><td style="padding:10px 0;border-top:1px solid #DCE9F4;font:700 14px Arial;color:#212A5F">Total · pay at pickup (cash or card)</td><td align="right" style="padding:10px 0;border-top:1px solid #DCE9F4;font:700 14px Arial;color:#212A5F">${KWD(o.total)}</td></tr></table></td></tr>
+    <tr><td style="padding:10px 0;border-top:1px solid #DCE9F4;font:700 14px Arial;color:#212A5F">${k==='thanks'?'Total · paid at pickup':'Total · pay at pickup (cash or card)'}</td><td align="right" style="padding:10px 0;border-top:1px solid #DCE9F4;font:700 14px Arial;color:#212A5F">${KWD(o.total)}</td></tr></table></td></tr>
   <tr><td style="padding:8px 24px 6px;font:13px/1.6 Arial;color:#5B6B8C">${o.type==='dine'?`Dine in · ${o.seats} guest${o.seats>1?'s':''}`:'Takeaway'} · ${esc(o.name)} · ${esc(o.eid)} · ${esc(o.ward)}${o.note?`<br>Note: ${esc(o.note)}`:''}</td></tr>
-  <tr><td style="padding:16px 24px 22px;font:12px/1.6 Arial;color:#8A9AB3;border-top:1px solid #EEF2F7">Show your collection code at the Staff Café counter. To change or cancel, please call the café before your pickup time.<br>This is an automatic message from the Kuwait Hospital meal service.</td></tr></table>`;
+  ${k==='thanks' ? `<tr><td style="padding:6px 24px 4px"><table width="100%" style="background:#F4F9FD;border:1px solid #DCE9F4;border-radius:12px"><tr><td style="padding:14px 16px;font:14px/1.6 Arial;color:#33415F"><b style="color:#212A5F">How was your order?</b><br>Reply to this email with any comments. Your feedback helps the café team.<br><span style="font-size:22px;color:#4FA8E0;letter-spacing:4px">★★★★★</span></td></tr></table></td></tr>` : ''}
+  <tr><td style="padding:16px 24px 22px;font:12px/1.6 Arial;color:#8A9AB3;border-top:1px solid #EEF2F7">${k==='thanks' ? 'Paid and collected at the Staff Café counter.' : 'Show your collection code at the Staff Café counter. To change or cancel, please call the café before your pickup time.'}<br>This is an automatic message from the Kuwait Hospital meal service.</td></tr></table>`;
 }
 function mailSend(o, k){
   const m = {id:o.id, k, to:o.email, at:Date.now(), subject:mailSubject(o,k)}; MAILS.unshift(m);
-  if(o.email && !seeding && SESSION && SESSION.email===o.email) toast(k==='confirm' ? `📧 Confirmation emailed to ${o.email}` : k==='remind' ? `📧 Reminder emailed · pickup at ${fmtT(o.due)}` : `📧 “Ready to collect” emailed · ${o.code}`);
+  if(o.email && !seeding && SESSION && SESSION.email===o.email) toast(k==='confirm' ? `📧 Confirmation emailed to ${o.email}` : k==='remind' ? `📧 Reminder emailed · pickup at ${fmtT(o.due)}` : k==='thanks' ? `📧 Thank-you email sent · ${o.code}` : `📧 “Ready to collect” emailed · ${o.code}`);
 }
 function mailOpen(id, k){
   const o = sOrders.find(x=>x.id===id); if(!o) return;
   const sent = MAILS.find(m=>m.id===id && m.k===k), sched = k==='remind' ? o.due-15*MIN : null;
-  const tabs = [['confirm','Confirmation'],['remind','15-min reminder'],['ready','Ready to collect']].filter(([x])=>x!=='remind' || !o.asap);
+  const tabs = [['confirm','Confirmation'],['remind','15-min reminder'],['ready','Ready to collect'],['thanks','Thank you']].filter(([x])=>x!=='remind' || !o.asap);
   $('mailWin').innerHTML = `<div class="ml-bar">📧 <b>Outlook</b> · preview<span class="sp"></span>${k==='remind' && !sent ? `<button onclick="mailRemindNow(${id})">Send reminder now (demo)</button>` : ''}<button onclick="$('mailModal').classList.remove('show')">Close ✕</button></div>
     <div class="ml-tabs">${tabs.map(([x,n])=>`<button class="${x===k?'on':''}" onclick="mailOpen(${id},'${x}')">${n}</button>`).join('')}</div>
-    <div class="ml-hdr"><h4>${esc(mailSubject(o,k))}</h4><b>From:</b> ${esc(MAIL_FROM)}<br><b>To:</b> ${esc(o.name)} &lt;${esc(o.email)}&gt;<br><b>${sent?'Sent':'Scheduled'}:</b> ${sent ? fmtT(sent.at) : sched ? fmtT(sched)+' (15 min before pickup)' : 'when the counter marks it ready'}</div>
+    <div class="ml-hdr"><h4>${esc(mailSubject(o,k))}</h4><b>From:</b> ${esc(MAIL_FROM)}<br><b>To:</b> ${esc(o.name)} &lt;${esc(o.email)}&gt;<br><b>${sent?'Sent':'Scheduled'}:</b> ${sent ? fmtT(sent.at) : sched ? fmtT(sched)+' (15 min before pickup)' : k==='thanks' ? 'when the order is collected' : 'when the counter marks it ready'}</div>
     <div class="ml-body">${mailHTML(o,k)}</div>
     <div class="ml-note">Prototype preview. In the live system these emails are sent automatically by Power Automate from the Staff Café mailbox.</div>`;
   $('mailModal').classList.add('show');
@@ -6395,6 +6612,192 @@ setInterval(()=>{ // reminder 15 minutes before a scheduled pickup
   sOrders.forEach(o=>{ if(o.email && !o.asap && !o.remSent && o.status!=='DONE' && now >= o.due-15*MIN){ o.remSent = true; mailSend(o,'remind'); } });
 }, 15000);
 
+
+/* --- live movement on the runner map: pins ride the lift between floors --- */
+const TK_POS = {};
+function tkPlace(on, me, per){
+  const W = $('tkPins'), box = W.getBoundingClientRect(); if(!box.width) return;
+  const rowOf = c => W.parentElement.querySelector(`.tk-fl[data-f="${c}"]`);
+  const fc = rowOf('B1').querySelector('.fc').getBoundingClientRect(), liftX = fc.right - box.left + 12;
+  $('tkShaft').style.left = liftX + 'px';
+  const seen = new Set();
+  TQ_FLOORS.forEach(c=>{
+    const row = rowOf(c), lane = row.querySelector('.lane').getBoundingClientRect(), rb = row.getBoundingClientRect();
+    on.filter(r=>r.floor===c).sort((a,b)=>a.id.localeCompare(b.id)).forEach((r,i)=>{
+      seen.add(r.id);
+      const x = lane.left - box.left + (i % per) * 104, y = rb.top - box.top + 9 + Math.floor(i / per) * 40;
+      let el = W.querySelector(`.tk-pin[data-id="${r.id}"]`), fresh = !el;
+      if(!el){ el = document.createElement('span'); el.dataset.id = r.id; W.appendChild(el); }
+      el.className = `tk-pin ${r.shift==='E'?'ev':''} ${tqIdle(r)?'idle':''} ${r.name===me?'me':''}`;
+      el.title = `${r.name} · ${TQ_SHIFT[r.shift].h} · ${r.route.join(' → ')}`;
+      const prev = TK_POS[r.id], up = prev && TQ_FLOORS.indexOf(c) < TQ_FLOORS.indexOf(prev.f);
+      el.innerHTML = `<span class="a">${ini(r.name)}</span>${r.id}<span class="dir">${up?'▲':'▼'}</span><small>${tqIdle(r)?'⚠ ':''}${Math.max(0,Math.floor((Date.now()-r.at)/60000))}m</small>`;
+      const go = (px, py, cls) => { el.classList.remove('ride'); if(cls) el.classList.add(cls); el.style.transform = `translate(${px}px,${py}px)`; };
+      if(fresh){ el.style.transform = `translate(${x}px,${y}px)`; }
+      else if(prev && prev.f !== c && !el._busy){ // ride: out to the lift, up or down the shaft, into the floor
+        el._busy = true; el.classList.add('moving');
+        go(liftX - 14, prev.y);
+        setTimeout(()=>go(liftX - 14, y, 'ride'), 470);
+        setTimeout(()=>go(x, y), 1800);
+        setTimeout(()=>{ el._busy = false; el.classList.remove('moving'); }, 2300);
+      } else if(!el._busy) go(x, y);
+      else el.classList.add('moving');
+      TK_POS[r.id] = {f:c, x, y};
+    });
+  });
+  W.querySelectorAll('.tk-pin').forEach(el=>{ if(!seen.has(el.dataset.id)){ el.classList.add('gone'); delete TK_POS[el.dataset.id]; setTimeout(()=>el.remove(), 450); } });
+  TK_POS._ready = true;
+}
+addEventListener('resize', ()=>{ if(view==='track') renderTrack(); });
+/* patient tracker: slide the runner along the route instead of jumping */
+const PTK_LAST = {};
+function ptkAnimate(root){
+  (root || document).querySelectorAll('.ptk-path[data-o]').forEach(p=>{
+    const id = ((root && root.id) || 'doc') + ':' + p.dataset.o, to = +p.dataset.to, from = PTK_LAST[id];
+    PTK_LAST[id] = to; if(from===undefined || from===to) return;
+    const bar = p.querySelector('.bar'), rn = p.querySelector('.ptk-rn');
+    const set = v => { bar.style.width = `calc((100% - 32px) * ${v/100})`; rn.style.left = `calc(20px + (100% - 40px) * ${v/100})`; };
+    bar.style.transition = rn.style.transition = 'none'; set(from); void p.offsetWidth;
+    bar.style.transition = rn.style.transition = ''; rn.classList.add('walk');
+    requestAnimationFrame(()=>set(to)); setTimeout(()=>rn.classList.remove('walk'), 1650);
+  });
+}
+
+
+/* ===== MENU MANAGER =====
+   Kitchen supervisor, Hospitality Manager and IT: photos, prices, availability, new dishes.
+   Demo: saved in this browser (kh-meal-menu). Live: a MenuItems list + a photo library in SharePoint. */
+let MM = store.get('kh-meal-menu', {items:{}, added:[]}), mmTab = 'cafe', mmAdd = null, mmTarget = null;
+const MM_TABS = [['cafe','Staff Café','Prices · availability'],['breakfast','Patient breakfast','Photos · cost'],['lunch','Patient lunch','Photos · cost'],['dinner','Patient dinner','Photos · cost']];
+const mmKey = (tab, cat, f) => tab==='cafe' ? 'cafe|'+f.id : `${tab}|${cat}|${f.n}`;
+const mmCats = tab => tab==='cafe' ? SC_MENU : MENUS[tab];
+function mmApply(){ // put saved photos, prices and switches onto the menus
+  MM.added.forEach(a=>{ const cats = mmCats(a.tab), c = cats && cats.find(x=>x.cat===a.cat); if(c && !c.items.some(x=>a.tab==='cafe' ? x.id===a.item.id : x.n===a.item.n)) c.items.push(Object.assign({custom:true}, a.item)); });
+  MM_TABS.forEach(([tab])=>mmCats(tab).forEach(c=>c.items.forEach(f=>{ const o = MM.items[mmKey(tab,c.cat,f)]; if(!o) return;
+    if(o.img){ if(!f.img0 && !f.custom) f.img0 = f.img || ''; f.img = o.img; if(tab!=='cafe') f.alt = ''; }
+    if(o.p!=null && tab==='cafe') f.p = o.p; if(tab==='cafe' && 'meals' in o) f.meals = o.meals; if(o.cost!=null) f.cost = o.cost; f.off = !!o.off; })));
+}
+function mmSave(msg){ try{ localStorage.setItem('kh-meal-menu', JSON.stringify(MM)); if(msg) toast(msg); }catch(e){ toast('This browser is full — remove some photos (demo storage limit)'); } mmApply(); mmRefresh(); }
+function mmRefresh(){ if(typeof renderScMenu==='function' && $('scMenu')) renderScMenu(); if($('menu')) renderMenu(); if(view==='diet') renderDietitian(); if(view==='menu') renderMenuMgr(); }
+function mmSet(key, field, val){ (MM.items[key] = MM.items[key] || {})[field] = val; }
+function renderMenuMgr(){
+  if(!$('mmBody')) return;
+  $('mmTabs').innerHTML = MM_TABS.map(([k,n,sub])=>`<button class="${mmTab===k?'on':''}" onclick="mmTab='${k}';mmF=null;renderMenuMgr()">${n}<small>${sub}</small></button>`).join('');
+  const cats = mmCats(mmTab), all = cats.flatMap(c=>c.items), off = all.filter(f=>f.off).length, ph = all.filter(f=>MM.items[mmKey(mmTab, cats.find(c=>c.items.includes(f)).cat, f)]?.img).length;
+  $('mmKpi').innerHTML = `<span><b>${all.length}</b>dishes</span><span class="${off?'warn':''}"><b>${off}</b>not available</span><span><b>${ph}</b>with your own photo</span>`;
+  const cafe = mmTab==='cafe';
+  $('mmBody').innerHTML = (mmF ? mmFormHTML() : '') + cats.map((c,ci)=>`<div class="mm-cat"><h3>${esc(c.cat)} <small>${esc(c.ar||'')}</small><button onclick="mmOpenAdd(${ci})">+ Add dish</button></h3>
+    ${c.items.map(f=>{ const key = mmKey(mmTab,c.cat,f), mine = MM.items[key]?.img, src = mine || (cafe ? f.img : f.img);
+      return `<div class="mm-row ${f.off?'off':''}">
+        <div class="mm-ph" onclick="mmPick('${key.replace(/'/g,"\\'")}')" title="Upload a photo">${src?`<img src="${src}" alt="" onerror="this.remove()">`:''}${f.e||'🍽'}<i>${mine?'Change':'Upload'} photo</i></div>
+        <div class="mm-nm"><b>${esc(f.n)}</b><span dir="rtl">${esc(f.ar||'')}</span><small>${cafe ? (f.k||0)+' kcal' : (f.v ? f.v[0]+' kcal · '+f.v[1]+' g carbs' : '')}${f.custom?' · added by kitchen':''}${mine?` · <a href="#" onclick="event.preventDefault();mmResetPhoto('${key.replace(/'/g,"\\'")}')">reset photo</a>`:''}</small>
+          <div class="mm-ml">${MM_MEALS.map(([m,l])=>{ const on = mmServed(mmTab,f).includes(m); return cafe ? `<button class="${on?'on':''}" onclick="mmCafeMeal('${key}','${m}')">${l}</button>` : `<span class="${on?'on':''}">${l}</span>`; }).join('')}</div></div>
+        <div class="mm-pr"><label>${cafe?'Price (KWD)':'Cost per portion (KWD)'}</label><input type="number" step="0.050" min="0" value="${cafe ? (f.p!=null?f.p.toFixed(3):'') : (f.cost!=null?f.cost.toFixed(3):'')}" placeholder="${cafe?'0.000':'optional'}" onchange="mmPrice('${key.replace(/'/g,"\\'")}',this.value,${cafe})"></div>
+        <div class="mm-k" style="font-size:12px;color:#7A8DA8">${f.tag?esc(f.tag):''}</div>
+        <label class="mm-av ${f.off?'no':''}"><input type="checkbox" ${f.off?'':'checked'} onchange="mmToggle('${key.replace(/'/g,"\\'")}',!this.checked,'${esc(f.n).replace(/'/g,"\\'")}')"><i></i>${f.off?'Not available':'Available'}</label>
+        ${f.custom?`<button class="mm-del" title="Delete this dish" onclick="mmDelete('${key.replace(/'/g,"\\'")}')">🗑</button>`:'<span></span>'}
+      </div>`; }).join('')}</div>`).join('');
+}
+function mmPick(key){ mmTarget = key; $('mmFile').value = ''; $('mmFile').click(); }
+function mmPhoto(inp){
+  const file = inp.files && inp.files[0]; if(!file || !mmTarget) return;
+  if(!/^image\//.test(file.type)) return toast('Please choose a picture file');
+  const rd = new FileReader();
+  rd.onload = () => { const im = new Image(); im.onload = () => {
+    const k = Math.min(1, 480 / Math.max(im.width, im.height)), cv = document.createElement('canvas');
+    cv.width = Math.round(im.width*k); cv.height = Math.round(im.height*k); cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+    mmSet(mmTarget, 'img', cv.toDataURL('image/jpeg', 0.78)); mmSave('Photo saved'); audit(SESSION ? SESSION.name : 'Kitchen', `Photo uploaded · ${mmTarget.split('|').pop()}`);
+  }; im.src = rd.result; };
+  rd.readAsDataURL(file);
+}
+function mmResetPhoto(key){ if(MM.items[key]) delete MM.items[key].img;
+  MM_TABS.forEach(([tab])=>mmCats(tab).forEach(c=>c.items.forEach(f=>{ if(mmKey(tab,c.cat,f)===key){ if(f.custom) delete f.img; else if(f.img0!=null){ f.img = f.img0; } } })));
+  mmSave('Original photo restored'); }
+function mmPrice(key, v, cafe){ const n = Math.round(parseFloat(v)*1000)/1000; if(isNaN(n) || n<0) return toast('Enter a price such as 0.750');
+  mmSet(key, cafe ? 'p' : 'cost', n); mmSave(cafe ? `Price saved · ${n.toFixed(3)} KWD` : `Cost saved · ${n.toFixed(3)} KWD`); }
+function mmToggle(key, off, name){ mmSet(key, 'off', off); mmSave(off ? `${name} switched off · not available` : `${name} is available again`);
+  audit(SESSION ? SESSION.name : 'Kitchen', `${off?'Switched off':'Switched on'} · ${name}`); }
+function mmCreate(ci){
+  const n = $('mmN').value.trim(), ar = $('mmA').value.trim(), p = parseFloat($('mmP').value), k = parseInt($('mmK').value)||0;
+  if(n.length<2) return toast('Enter the dish name');
+  const cafe = mmTab==='cafe'; if(cafe && (isNaN(p) || p<=0)) return toast('Enter the price in KWD');
+  const c = mmCats(mmTab)[ci];
+  if(c.items.some(x=>x.n.toLowerCase()===n.toLowerCase())) return toast('That dish is already on this menu');
+  const item = cafe ? {id:'x'+Date.now().toString(36), n, ar, e:'🍽', p:Math.round(p*1000)/1000, k}
+                    : {n, ar, e:'🍽', d:'', da:'', img:'', tag:'New', v:[k,0,0,0,0,0,0], cost:isNaN(p)?null:Math.round(p*1000)/1000};
+  MM.added.push({tab:mmTab, cat:c.cat, item}); mmAdd = null; mmSave(`${n} added to ${c.cat}`);
+  audit(SESSION ? SESSION.name : 'Kitchen', `Added dish · ${n}`);
+}
+function mmDelete(key){
+  const [tab, ...rest] = key.split('|'), id = rest.pop(), cat = tab==='cafe' ? null : rest[0];
+  MM.added = MM.added.filter(a=>!(a.tab===tab && (tab==='cafe' ? a.item.id===id : (a.cat===cat && a.item.n===id))));
+  mmCats(tab).forEach(c=>{ const i = c.items.findIndex(f=>f.custom && (tab==='cafe' ? f.id===id : f.n===id)); if(i>-1) c.items.splice(i,1); });
+  delete MM.items[key]; mmSave('Dish removed');
+}
+mmApply(); try{ renderMenu(); renderScMenu(); }catch(e){}
+addEventListener('storage', e=>{ if(e.key==='kh-meal-menu'){ MM = store.get('kh-meal-menu', {items:{}, added:[]}); mmApply(); mmRefresh(); } });
+
+
+/* add-dish form: choose breakfast, lunch and/or dinner, and the course for each */
+const MM_MEALS = [['breakfast','Breakfast'],['lunch','Lunch'],['dinner','Dinner']];
+let mmF = null;
+function mmOpenAdd(ci){
+  const cafe = mmTab==='cafe', cat = mmCats(mmTab)[ci].cat;
+  mmF = {cafe, n:'', ar:'', p:'', k:'', carbs:'', prot:'', ccat:cafe?cat:'', err:'',
+    meals: cafe ? {breakfast:true, lunch:true, dinner:true} : {breakfast:mmTab==='breakfast', lunch:mmTab==='lunch', dinner:mmTab==='dinner'},
+    cats: cafe ? {} : {[mmTab]:cat}};
+  renderMenuMgr(); setTimeout(()=>{ const f = $('mmFN'); if(f){ f.focus(); f.scrollIntoView({behavior:'smooth', block:'center'}); } }, 50);
+}
+function mmFormHTML(){
+  const f = mmF, cafe = f.cafe, v = k => esc(f[k]||'');
+  return `<div class="mm-form"><h3>Add a dish ${cafe?'to the Staff Café':'to the patient menu'}</h3><p class="sub">Choose when it is served: breakfast, lunch, dinner, or more than one.</p>
+    <div class="mm-fg">
+      <label>Name (English)<input id="mmFN" value="${v('n')}" oninput="mmF.n=this.value" placeholder="e.g. ${cafe?'Spanish Latte':'Grilled Salmon'}"></label>
+      <label>Name (Arabic)<input value="${v('ar')}" oninput="mmF.ar=this.value" dir="rtl" placeholder="الاسم بالعربي"></label>
+      <label>${cafe?'Price (KWD)':'Cost per portion (KWD)'}<input type="number" step="0.050" min="0" value="${v('p')}" oninput="mmF.p=this.value" placeholder="${cafe?'0.750':'optional'}"></label>
+      <label>Calories (kcal)<input type="number" min="0" value="${v('k')}" oninput="mmF.k=this.value" placeholder="0"></label>
+      ${cafe ? `<label>Section<select onchange="mmF.ccat=this.value">${SC_MENU.map(c=>`<option ${c.cat===f.ccat?'selected':''}>${esc(c.cat)}</option>`).join('')}</select></label>`
+             : `<label>Carbohydrate (g)<input type="number" min="0" value="${v('carbs')}" oninput="mmF.carbs=this.value" placeholder="0"></label><label>Protein (g)<input type="number" min="0" value="${v('prot')}" oninput="mmF.prot=this.value" placeholder="0"></label>`}
+    </div>
+    <div class="mm-sec">Served at</div>
+    <div class="mm-meals">${MM_MEALS.map(([m,label])=>`<div class="mm-meal ${f.meals[m]?'on':''}" onclick="if(event.target.tagName!=='SELECT'){mmF.meals.${m}=!mmF.meals.${m};renderMenuMgr()}">
+      <div class="hd"><i>${f.meals[m]?'✓':''}</i>${label}<small>${MEALS[m]?.win||''}</small></div>
+      ${cafe ? '' : `<select onchange="mmF.cats.${m}=this.value"><option value="">Choose course</option>${MENUS[m].map(c=>`<option ${f.cats[m]===c.cat?'selected':''}>${esc(c.cat)}</option>`).join('')}</select>`}
+    </div>`).join('')}</div>
+    <div class="mm-err">${esc(f.err||'')}</div>
+    <div class="mm-actions"><button class="lt" onclick="mmF=null;renderMenuMgr()">Cancel</button><button onclick="mmCreate2()">Add dish</button></div></div>`;
+}
+function mmCreate2(){
+  const f = mmF, n = f.n.trim(), ar = f.ar.trim(), p = parseFloat(f.p), k = parseInt(f.k)||0;
+  const ms = MM_MEALS.map(x=>x[0]).filter(m=>f.meals[m]);
+  const fail = e => { f.err = e; renderMenuMgr(); };
+  if(n.length < 2) return fail('Enter the dish name');
+  if(f.cafe && (isNaN(p) || p <= 0)) return fail('Enter the price in KWD');
+  if(!ms.length) return fail('Choose breakfast, lunch or dinner');
+  if(f.cafe){
+    const c = SC_MENU.find(x=>x.cat===f.ccat);
+    if(c.items.some(x=>x.n.toLowerCase()===n.toLowerCase())) return fail('That item is already on the café menu');
+    const item = {id:'x'+Date.now().toString(36), n, ar, e:'🍽', p:Math.round(p*1000)/1000, k, meals: ms.length===3 ? null : ms};
+    MM.added.push({tab:'cafe', cat:c.cat, item});
+  } else {
+    const miss = ms.find(m=>!f.cats[m]); if(miss) return fail(`Choose the ${miss} course`);
+    const dup = ms.find(m=>MENUS[m].find(c=>c.cat===f.cats[m]).items.some(x=>x.n.toLowerCase()===n.toLowerCase())); if(dup) return fail(`${n} is already on the ${dup} menu`);
+    ms.forEach(m=>MM.added.push({tab:m, cat:f.cats[m], item:{n, ar, e:'🍽', d:'', da:'', img:'', tag:'New', v:[k, parseInt(f.carbs)||0, parseInt(f.prot)||0, 0, 0, 0, 0], cost:isNaN(p)?null:Math.round(p*1000)/1000}}));
+  }
+  audit(SESSION ? SESSION.name : 'Kitchen', `Added dish · ${n} · ${ms.join(', ')}`);
+  mmF = null; mmSave(`${n} added · ${ms.map(m=>m[0].toUpperCase()+m.slice(1)).join(', ')}`);
+}
+/* which meals a dish is served at */
+const mmServed = (tab, f) => tab==='cafe' ? (f.meals || ['breakfast','lunch','dinner']) : MM_MEALS.map(x=>x[0]).filter(m=>MENUS[m].some(c=>c.items.some(x=>x.n===f.n)));
+function mmCafeMeal(key, m){
+  const f = SC_ITEM(key.split('|')[1]); if(!f) return;
+  const cur = new Set(f.meals || ['breakfast','lunch','dinner']); cur.has(m) ? cur.delete(m) : cur.add(m);
+  if(!cur.size) return toast('Keep at least one of breakfast, lunch or dinner');
+  const arr = MM_MEALS.map(x=>x[0]).filter(x=>cur.has(x)); mmSet(key, 'meals', arr.length===3 ? null : arr); f.meals = arr.length===3 ? null : arr;
+  mmSave(`${f.n} · served at ${arr.join(', ')}`);
+}
+const cafeMealNow = () => (h => h < 10.5 ? 'breakfast' : h < 16 ? 'lunch' : 'dinner')(new Date().getHours() + new Date().getMinutes()/60);
+
 /* --- manager live map --- */
 function renderTrack(){
   if(!$('tkBld')) return; TRK || tqLoad();
@@ -6403,14 +6806,16 @@ function renderTrack(){
   const kpi = [['On duty', on.length],['In kitchen', on.filter(r=>r.floor==='B1').length],['On the floors', on.filter(r=>r.floor!=='B1').length],[`On one floor > ${TQ_IDLE} min`, on.filter(tqIdle).length, 'warn'],['Off duty', R.length-on.length]];
   $('tkKpi').innerHTML = kpi.map(([t,n,c])=>`<div class="${c&&n?c:''}"><b>${n}</b><span>${t}</span></div>`).join('');
   const fresh = r => r.at && Date.now()-r.at < 4000;
+  const per = Math.max(1, Math.floor((($('tkBld').clientWidth || 700) - 400) / 104));
   $('tkBld').innerHTML = TQ_FLOORS.map(c=>{
-    const here = on.filter(r=>r.floor===c);
-    return `<div class="tk-fl ${c==='B1'?'kit':''} ${here.length?'has':''}">
+    const here = on.filter(r=>r.floor===c), lines = Math.max(1, Math.ceil(here.length / per));
+    return `<div class="tk-fl ${c==='B1'?'kit':''} ${here.length?'has':''}" data-f="${c}" style="min-height:${50 + (lines-1)*40}px">
       <div class="fc">${c}</div>
       <div class="fn"><b>${tqName(c)}</b><small>${esc(tqAreas(c))}</small></div>
-      <div class="lane">${here.map(r=>`<span class="tk-pin ${r.shift==='E'?'ev':''} ${tqIdle(r)?'idle':''} ${r.name===me?'me':''} ${fresh(r)?'pop':''}" title="${esc(r.name)} · ${TQ_SHIFT[r.shift].h} · ${r.route.join(' → ')}"><span class="a">${ini(r.name)}</span>${r.id}<small>${tqIdle(r)?'⚠ ':''}${Math.max(0,Math.floor((Date.now()-r.at)/60000))}m</small></span>`).join('') || '<small style="color:#B5C3D6">—</small>'}</div>
+      <div class="lane">${here.length ? '' : '<small style="color:#B5C3D6">—</small>'}</div>
       <div class="tr">${out[c]?`<b>${out[c]} tray${out[c]>1?'s':''}</b>on the way`:''}</div></div>`;
   }).join('');
+  tkPlace(on, me, per);
   const sorted2 = R.slice().sort((a,b)=>(b.duty-a.duty) || a.id.localeCompare(b.id));
   $('tkTbl').innerHTML = `<tr><th>Runner</th><th>Shift</th><th>Status</th><th class="hs">Trolley route</th><th>Updated</th></tr>` + sorted2.map(r=>{
     const s = !r.duty ? ['o','Off duty'] : tqIdle(r) ? ['i',`Idle on ${r.floor}`] : r.floor==='B1' ? ['k','Inside kitchen'] : ['f',`Delivering · ${r.floor}`];
@@ -6448,7 +6853,7 @@ function tqStickers(){
 }
 function tqPrint(){ document.body.classList.add('tq-print'); setTimeout(()=>{ print(); setTimeout(()=>document.body.classList.remove('tq-print'), 400); }, 60); }
 addEventListener('storage', e=>{ if(e.key==='kh-meal-track'){ TRK = null; tqLoad(); if(view==='track') renderTrack(); renderTqPhone(); if(view==='patient') renderTracker(); if(view==='nurse') renderNurse(); } });
-setInterval(()=>{ if(view==='track'){ tqTick(); } }, 7000);
+setInterval(()=>{ if(view==='track'){ tqTick(); } }, 4500);
 setInterval(()=>{ if(view==='track') renderTrack(); if(view==='delivery') renderTqPhone(); }, 30000);
 
 const KH_LOGO_NAVY = 'data:image/png;base64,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';
