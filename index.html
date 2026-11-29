@@ -513,6 +513,57 @@
 .mm-form .mm-fg.nut{grid-template-columns:repeat(7,minmax(0,1fr))}
 .mm-meal .cur{display:block;margin-top:10px;font-size:12.5px;color:#1F5F98;font-weight:700}
 @media (max-width:900px){.mm-fg.nut{grid-template-columns:repeat(2,minmax(0,1fr))}.mm-fg.two{grid-template-columns:1fr}}
+
+/* who is the meal for: patient / companion or visitor */
+.who-sw{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 18px}
+.who-sw button{display:flex;align-items:center;gap:14px;text-align:left;border:1.5px solid #DCE9F4;background:linear-gradient(180deg,#fff,#F1F7FC);border-radius:20px;padding:14px 18px;cursor:pointer;box-shadow:0 5px 0 #CFE0EE;transition:transform .1s,box-shadow .1s;font-family:inherit}
+.who-sw button:active{transform:translateY(4px);box-shadow:0 1px 0 #CFE0EE}
+.who-sw button .ic{width:46px;height:46px;border-radius:14px;background:#EAF4FC;display:grid;place-items:center;font-size:24px;flex:none}
+.who-sw button b{display:block;font-size:16px;color:#212A5F}
+.who-sw button small{display:block;font-size:12.5px;color:#6F86A3;margin-top:2px}
+.who-sw button.on{border-color:#2B7BBF;background:linear-gradient(180deg,#3A93D4,#2B7BBF);transform:translateY(4px);box-shadow:0 1px 0 #1F5F98}
+.who-sw button.on b,.who-sw button.on small{color:#fff}.who-sw button.on .ic{background:rgba(255,255,255,.2)}
+.guest-card{background:#fff;border:1.5px solid #8CC8F0;border-radius:22px;padding:18px 20px;margin:0 0 22px;box-shadow:0 12px 30px rgba(43,123,191,.1)}
+.guest-card h4{margin:0;font-size:18px;color:#212A5F}.guest-card p{margin:3px 0 14px;font-size:13.5px;color:#5B6B8C}
+.guest-g{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:14px;align-items:end}
+.guest-g label{display:block;font-size:13px;font-weight:700;color:#212A5F}
+.guest-g input,.guest-g select{display:block;width:100%;box-sizing:border-box;margin-top:6px;border:1.5px solid #CFE0EE;border-radius:12px;padding:11px 12px;font:500 15px inherit;font-family:inherit;color:#212A5F;background:#fff}
+.guest-g input.bad{border-color:#D9534F}
+.g-count{display:flex;align-items:center;gap:10px;margin-top:6px}
+.g-count button{width:40px;height:40px;border-radius:12px;border:1.5px solid #CFE0EE;background:#fff;font-size:20px;font-weight:800;color:#212A5F;cursor:pointer}
+.g-count b{min-width:26px;text-align:center;font-size:20px;color:#212A5F}
+/* additional requests */
+.xr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.xr{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:center;background:var(--ivory,#fff);border:1px solid #E1ECF5;border-radius:20px;padding:12px 14px;position:relative}
+.xr.in{border-color:#2B7BBF;box-shadow:0 0 0 3px rgba(43,123,191,.12)}
+.xr .xi{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,#EDF4FA,#E1EEF9);display:grid;place-items:center;font-size:28px;overflow:hidden}
+.xr .xi img{width:100%;height:100%;object-fit:cover}
+.xr b{display:block;font-size:15px;color:#212A5F}.xr .ar{display:block;font-family:'Tajawal',sans-serif;font-size:13px;color:#7A8DA8}
+.xr small{display:block;font-size:11.5px;color:#7A8DA8}
+.xr .xq{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.xr .xq button{width:34px;height:34px;border-radius:10px;border:1.5px solid #CFE0EE;background:#fff;font-size:18px;font-weight:800;color:#212A5F;cursor:pointer}
+.xr .xq button.add{width:auto;padding:0 14px;font-size:13px;background:#212A5F;color:#fff;border-color:#212A5F}
+.xr .xq b{min-width:20px;text-align:center}
+.xr.lockx{opacity:.5;filter:grayscale(1)}
+.xr .xno{font-size:11.5px;font-weight:700;color:#B3261E}
+#menu.menu-closed .xr{filter:grayscale(1);opacity:.5;pointer-events:none}
+.plate li.xline small{color:#2B7BBF}
+@media (max-width:760px){.who-sw{grid-template-columns:1fr}.guest-g{grid-template-columns:1fr}}
+
+/* Arabic version */
+.lang-btn{position:fixed;top:18px;right:24px;z-index:400;display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:9px 16px;font:700 14px 'Tajawal','Fira Sans',sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.lang-btn::before{content:"🌐";font-size:15px}
+.lang-btn:hover{background:rgba(255,255,255,.24)}
+.lang-btn.solid{background:#1F2A6B;border-color:#1F2A6B;color:#fff}
+.lang-btn.solid:hover{background:#2A3A8C}
+body.lang-ar #patientView,body.lang-ar #lp,body.lang-ar #okModal .dialog,body.lang-ar #dishModal,body.lang-ar #fbModal,body.lang-ar #mbar,body.lang-ar #rtModal .rt-pg,body.lang-ar #toasts{font-family:'Tajawal','Fira Sans',sans-serif}
+body.lang-ar #patientView .ar,body.lang-ar #lp .ar,body.lang-ar #okModal .ar,body.lang-ar #dishModal .ar,body.lang-ar #fbModal .ar,body.lang-ar #rtModal .ar,body.lang-ar #patientView .lux-ar{display:none!important}
+body.lang-ar #patientView h2,body.lang-ar #patientView h3,body.lang-ar #patientView h4,body.lang-ar #lp h1,body.lang-ar #lp h2,body.lang-ar #lp h3,body.lang-ar #dishModal h3,body.lang-ar #okModal h3,body.lang-ar #fbModal h3{font-family:'Tajawal',serif;letter-spacing:0}
+body.lang-ar #patientView [dir],body.lang-ar #patientView{text-align:right}
+body.lang-ar #patientView .tray-eyebrow,body.lang-ar #patientView .course-h small,body.lang-ar #lp .lp-k{letter-spacing:0}
+body.lang-ar .ptk-path{direction:ltr}
+body.lang-ar #patientView .lux-greet{font-style:normal;margin-bottom:10px;line-height:1.3}
+body.lang-ar #patientView .lux-in h2{line-height:1.25}
 /* patient: follow the tray runner */
 .tracker .steps .st{display:block;padding:0;border-radius:0;white-space:normal;gap:0;font-weight:500;min-width:0;flex:1 1 0}
 @media (max-width:760px){.tracker > div:first-child{flex-basis:100%;min-width:0}.tracker .steps{flex-basis:100%;min-width:0;width:100%}}
@@ -2037,6 +2088,8 @@ body:not(.one-view) .uchip .nm,body:not(.one-view) .uchip button span{display:no
 
   <div class="layout">
     <div>
+      <div class="who-sw" id="whoSw"></div>
+      <div id="guestCard"></div>
       <div class="stepper" id="stepper"></div>
       <div id="menu"></div>
       <section class="cat" id="cat-delivery">
@@ -2286,6 +2339,7 @@ body:not(.one-view) .uchip .nm,body:not(.one-view) .uchip button span{display:no
   <p class="tk-note">Demo positions are simulated and kept in this browser only. In the live system every scan is saved centrally (Excel table on OneDrive or a SharePoint list) so the map shows all runners' phones.</p>
 </main>
 <div id="mailModal" onclick="if(event.target===this)this.classList.remove('show')"><div class="ml-win" id="mailWin"></div></div>
+<button id="langBtn" class="lang-btn" onclick="setLang(LANG==='ar'?'en':'ar')" style="display:none"><span>العربية</span></button>
 <div id="rtModal" onclick="if(event.target===this)rtClose()"><div class="rt-pg"><div class="rt-hd"><div><small id="rtK"></small><h3 id="rtT"></h3><p id="rtP"></p><span class="rt-live"><i></i>Live · updates as runners tap each floor</span></div><button onclick="rtClose()">Close ✕</button></div><div class="rt-bd" id="rtBd"></div></div></div>
 <div id="tqSheet" onclick="if(event.target===this)this.classList.remove('show')"><div class="tq-pg">
   <div class="tq-hd"><div><h3>Floor QR stickers</h3><p>Print and stick one beside the lift on each floor. Runners scan it with the phone camera; it opens <code id="tqUrl"></code> and saves their location.</p></div>
@@ -4703,6 +4757,18 @@ const MEALS = {
   breakfast:{label:'Breakfast', lux:'Breakfast', ar:'الفطور', win:'6:30 – 8:30 AM', tip:'Try oatmeal → whole wheat toast, or dates → seasonal fruit.'},
   lunch:{label:'Lunch', lux:'Luncheon', ar:'الغداء', win:'12:00 – 2:00 PM', tip:'Try brown rice → bread, or apple → sugar-free jelly.'},
   dinner:{label:'Dinner', lux:'Dinner', ar:'العشاء', win:'6:00 – 8:00 PM', tip:'Try roast potatoes → steamed vegetables, or muhallabia → sugar-free jelly.'}};
+let WHO = 'patient', GUEST = {name:'', rel:'Companion', count:1}, xsel = {};
+const EXTRAS = [
+  {id:'juice', n:'Fresh Juice', ar:'عصير طازج', e:'🧃', v:[110,26,1,0,5,300,30]},
+  {id:'jelly', n:'Jelly', ar:'جيلي', e:'🍧', v:[80,19,2,0,40,5,5]},
+  {id:'muhallabia', n:'Muhallabia', ar:'مهلبية', e:'🍮', v:[180,30,5,4,70,200,120]},
+  {id:'caramel', n:'Crème Caramel', ar:'كريم كراميل', e:'🍮', v:[190,30,5,5,80,210,140]},
+  {id:'coffee', n:'Coffee', ar:'قهوة', e:'☕', v:[5,0,0,0,5,90,5]},
+  {id:'tea', n:'Tea', ar:'شاي', e:'🍵', v:[2,0,0,0,3,40,2]},
+  {id:'water', n:'Hot Water', ar:'ماء ساخن', e:'♨️', v:[0,0,0,0,0,0,0]}];
+const X_MAX = () => WHO==='guest' ? 3*GUEST.count : 3;
+const xOk = x => WHO==='guest' || ruleOk('Diabetic / Regular', x);
+const xChosen = () => EXTRAS.filter(x=>xsel[x.id]>0 && !x.off).map(x=>Object.assign({}, x, {q:xsel[x.id]}));
 /* ===== ORDERING TIMES =====
    Set by the kitchen supervisor, Hospitality Manager or IT in Menu Manager. Outside its time a meal is greyed
    out and nobody can choose dishes or send an order. Demo: kept in this browser; live: a Settings list in SharePoint. */
@@ -4799,6 +4865,7 @@ function cutoffTick(){
   const W = OT[meal], open = mealOpen(meal), span = (otMin(W.to) - otMin(W.from)) * MIN;
   const d = new Date(); d.setHours(0, otMin(W.to), 0, 0); const left = open ? Math.max(0, d - Date.now()) : 0;
   $('cutVal').textContent = open ? (left >= 60*MIN ? Math.floor(left/(60*MIN))+'h '+Math.ceil((left%(60*MIN))/MIN)+'m' : Math.ceil(left/MIN)) : '—';
+  $('cutVal').style.fontSize = String($('cutVal').textContent).length > 4 ? '24px' : '';
   const lbl = $('cutVal').nextElementSibling; if(lbl) lbl.textContent = open ? 'left to order' : 'ordering closed';
   $('cutRing').style.strokeDashoffset = 351.9 * (1 - (span ? left/span : 0));
   const sig = ['breakfast','lunch','dinner'].map(mealOpen).join();
@@ -4918,6 +4985,7 @@ function renderMenu(){
         </div>`).join('')}</div>
     </section>`).join('');
   setTimeout(()=>$('menu').classList.add('static'), 1500);
+  $('menu').insertAdjacentHTML('beforeend', xSectionHTML());
 }
 function selectItem(ci, i){
   const c = MENU[ci]; sel[c.cat] = i;
@@ -4955,14 +5023,15 @@ function pick(cat, i, el){
   if(innerWidth > 1100){ if(next > -1) setTimeout(()=>$('cat-'+next).scrollIntoView({behavior:'smooth'}), 350); else if(!slotTouched) setTimeout(goDelivery, 350); }
 }
 const chosen = () => MENU.filter(c=>sel[c.cat]!=null).map(c=>({cat:c.cat, ...c.items[sel[c.cat]]}));
-const totals = () => chosen().reduce((s,x)=>s.map((n,i)=>n+x.v[i]), [0,0,0,0,0,0,0]);
+const totals = () => chosen().concat(xChosen().flatMap(x=>Array(x.q).fill(x))).reduce((s,x)=>s.map((n,i)=>n+x.v[i]), [0,0,0,0,0,0,0]);
 
 function renderSummary(){
   const ch = chosen(), tot = totals();
   $('plate').innerHTML = MENU.map(c=>{
     const f = sel[c.cat]!=null ? c.items[sel[c.cat]] : null;
     return f ? `<li><span class="em">${pic(f)}</span><div><small>${c.cat}</small>${f.n}</div></li>`
-             : `<li class="empty"><span class="em"></span><div><small>${c.cat}</small>Not selected</div></li>`}).join('');
+             : `<li class="empty"><span class="em"></span><div><small>${c.cat}</small>Not selected</div></li>`}).join('')
+    + xChosen().map(x=>`<li class="xline"><span class="em">${x.img?`<img src="${x.img}" alt="">`:x.e}</span><div><small>Additional request</small>${x.q} × ${x.n}</div></li>`).join('');
   countTo($('kcalVal'), tot[0]);
   $('kcalRing').style.strokeDashoffset = 219.9 * (1 - Math.min(tot[0]/NUT[0][2], 1));
   $('kcalRing').style.stroke = tot[0] > NUT[0][2] ? 'var(--warn)' : 'var(--navy)';
@@ -4977,15 +5046,16 @@ function renderSummary(){
     countTo(b.querySelector('b'), tot[i]);
     if(isMax && pct > 100) overs.push(n[0].toLowerCase());
   });
-  $('alert').classList.toggle('show', overs.length > 0);
+  $('alert').classList.toggle('show', overs.length > 0 && WHO!=='guest');
   $('alertTxt').innerHTML = `<b>Above the diabetic meal guide for ${overs.join(' & ')}.</b> You can still send the order — it will be flagged for the dietitian to review. ${MEALS[meal].tip}`;
   const left = 5 - ch.length;
   $('submit').disabled = left > 0 || !mealOpen(meal);
   renderMbar();
-  $('submit').textContent = !mealOpen(meal) ? `${MEALS[meal].label} ordering closed · ${mealOpenText(meal)}` : left > 0 ? `Choose ${left} more item${left>1?'s':''}` : 'Send order to kitchen →';
+  $('submit').textContent = !mealOpen(meal) ? `${MEALS[meal].label} ordering closed · ${mealOpenText(meal)}` : left > 0 ? `Choose ${left} more item${left>1?'s':''}` : WHO==='guest' ? `Send ${GUEST.count} ${GUEST.rel.toLowerCase()} meal${GUEST.count>1?'s':''} →` : 'Send order to kitchen →';
+  const tt = $('trayTitle'); if(tt) tt.textContent = WHO==='guest' ? (GUEST.rel==='Visitor' ? 'Visitor tray' : 'Companion tray') + (GUEST.count>1 ? ' ×'+GUEST.count : '') : `Your ${MEALS[meal].lux} Tray`;
 }
 function _rs(){}
-function resetSel(){ sel = {}; renderMenu(); renderStepper(); renderSummary(); }
+function resetSel(){ sel = {}; xsel = {}; renderMenu(); renderStepper(); renderSummary(); }
 
 /* ===== ORDERS ===== */
 function makeOrder(o){
@@ -5005,15 +5075,20 @@ function submitOrder(){
   if(chosen().length !== 5) return;
   if(!mealOpen(meal)){ toast(`${MEALS[meal].label} ordering is closed`); renderSummary(); return; }
   const tot = totals(), asap = slot.type==='asap', late = slot.type==='later', due = asap ? Date.now()+30*MIN : slot.t, reason = late ? slot.reason : null;
-  const o = makeOrder({meal, patient:PT.name||'Demo Patient', mrn:PT.mrn||'', room:LOC.room, bed:LOC.bed, where:LOC.where, diet:'Diabetic / Regular', items:chosen().map(x=>({cat:x.cat,n:x.n})), nut:tot, mine:true,
-    due, asap, late, reason, flag: tot[1] > NUT[1][2] || tot[4] > NUT[4][2]});
+  const guest = WHO==='guest';
+  if(guest && GUEST.name.trim().length < 2){ toast('Please enter the companion or visitor name'); const gi = $('gName'); if(gi){ gi.classList.add('bad'); gi.focus(); gi.scrollIntoView({behavior:'smooth', block:'center'}); } return; }
+  const items = chosen().map(x=>({cat:x.cat,n:x.n})).concat(xChosen().map(x=>({cat:'Extra', n:`${x.q} × ${x.n}`})));
+  const o = makeOrder({meal, patient: guest ? `${GUEST.name.trim()} (${GUEST.rel.toLowerCase()})` : PT.name||'Demo Patient', mrn: guest ? '' : PT.mrn||'',
+    room:LOC.room, bed:LOC.bed, where:LOC.where, diet: guest ? `${GUEST.rel} meal ×${GUEST.count}` : 'Diabetic / Regular', items, nut:tot, mine:true,
+    guest: guest ? {rel:GUEST.rel, name:GUEST.name.trim(), count:GUEST.count, of:PT.name||''} : null, extras:xChosen().map(x=>({n:x.n, q:x.q})),
+    due, asap, late, reason, flag: !guest && (tot[1] > NUT[1][2] || tot[4] > NUT[4][2])});
   orders.unshift(o); myOrder = o.id;
   $('okNum').textContent = 'ORDER #'+o.id;
   $('okWhen').innerHTML = `${ICON.clock} ${asap ? 'Delivery as soon as possible · approx. '+fmtT(due) : late ? 'Late delivery at '+fmtT(due)+(reason?' · '+reason:'') : 'Delivery scheduled for '+fmtT(due)}`;
   $('okModal').classList.remove('hidden');
   confetti(); beep(); setTimeout(()=>beep(1175),180);
   toast(`New meal order #${o.id} · ${LOC.short}`);
-  slot = {type:'asap'}; slotTouched = false; resetSel(); renderSlots(); renderTracker(); renderBoard();
+  slot = {type:'asap'}; slotTouched = false; if(guest){ WHO = 'patient'; GUEST = {name:'', rel:'Companion', count:1}; renderWho(); } resetSel(); renderSlots(); renderTracker(); renderBoard(); renderDietBanner();
 }
 function renderTracker(){
   const o = orders.find(x=>x.id===myOrder), t = $('tracker');
@@ -5296,10 +5371,10 @@ const PLAN = {}, DRAFT = {};
 let dtRoom = null; // start with the patient form: room, MRN, name, then the menu
 let dtF = {floor:'', room:'', bed:'', mrn:'', name:'', diet:'', allergy:''}, dtErr = {};
 const BEDSIDE = '312';
-const dOk  = (cat,i) => { const p = PLAN[BEDSIDE]; if(!p) return true;
+const dOk  = (cat,i) => { if(WHO==='guest') return true; const p = PLAN[BEDSIDE]; if(!p) return true;
   if(p.meal===meal) return p.allowed[cat].includes(i);
   const c = MENU.find(x=>x.cat===cat), pt = PATIENTS.find(x=>x.room===BEDSIDE); return ruleOk(pt.diet, c.items[i]); };
-const dRec = (cat,i) => { const p = PLAN[BEDSIDE]; return !!p && p.meal===meal && p.rec[cat]===i; };
+const dRec = (cat,i) => { if(WHO==='guest') return false; const p = PLAN[BEDSIDE]; return !!p && p.meal===meal && p.rec[cat]===i; };
 const clone = o => JSON.parse(JSON.stringify(o));
 const SOFT_EXCLUDE = ['Whole Wheat Bread','Garden Salad','Cucumber Salad','Small Apple'];
 // Illustrative screening rules only — real limits must come from the dietetics department.
@@ -5477,7 +5552,7 @@ function dtApprove(id){
 }
 function renderDietBanner(){
   const p = PLAN[BEDSIDE], b = $('dietBanner'); if(!b) return;
-  if(!p){ b.classList.add('hidden'); return; }
+  if(!p || WHO==='guest'){ b.classList.add('hidden'); return; }
   b.classList.remove('hidden');
   if(p.meal!==meal){
     b.innerHTML = `<div class="db-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3h6v3H9zM6 5h12v16H6zM9 11h6M9 15h4"/></svg></div>
@@ -5816,7 +5891,7 @@ function showTicket(id){
   $('ticketModal').classList.remove('hidden');
 }
 function ticketHTML(o){ return `<div class="c"><b>KUWAIT HOSPITAL</b><br>PATIENT MEAL TICKET</div><hr>
-    Order&nbsp;&nbsp;: #${o.id}<br>Patient: ${o.patient}<br>${o.mrn?'MRN&nbsp;&nbsp;&nbsp;&nbsp;: '+o.mrn+'<br>':''}Room&nbsp;&nbsp;&nbsp;: ${o.room} / Bed ${o.bed}<br>Diet&nbsp;&nbsp;&nbsp;: ${o.diet}<br>Meal&nbsp;&nbsp;&nbsp;: LUNCH<br>Ordered: ${fmtT(o.created)}<br><b>Deliver: ${fmtT(o.due)}${o.asap?' (ASAP)':''}</b>${o.late?`<br><b>** LATE TRAY **</b>${o.reason?'<br>Reason : '+o.reason:''}`:''}<hr>
+    Order&nbsp;&nbsp;: #${o.id}<br>Patient: ${o.patient}<br>${o.mrn?'MRN&nbsp;&nbsp;&nbsp;&nbsp;: '+o.mrn+'<br>':''}Room&nbsp;&nbsp;&nbsp;: ${o.room} / Bed ${o.bed}<br>Diet&nbsp;&nbsp;&nbsp;: ${o.diet}<br>Meal&nbsp;&nbsp;&nbsp;: ${String(o.meal||meal).toUpperCase()}${o.guest?'<br><b>'+o.guest.rel.toUpperCase()+' MEAL × '+o.guest.count+'</b>':''}<br>Ordered: ${fmtT(o.created)}<br><b>Deliver: ${fmtT(o.due)}${o.asap?' (ASAP)':''}</b>${o.late?`<br><b>** LATE TRAY **</b>${o.reason?'<br>Reason : '+o.reason:''}`:''}<hr>
     ${o.items.map(x=>`${x.cat.padEnd(13,'.')} ${x.n}`).join('<br>').replace(/ /g,'&nbsp;')}<hr>
     ${o.nut.map((n,i)=>`${NUT[i][0]}: ${n} ${NUT[i][1]}`).join('<br>')}<hr>
     ${o.flag?'<b>** DIETITIAN REVIEW **</b><br>':''}CHECK ALLERGIES &amp; DIET ORDER<br><div class="c"><b>DEMO — NOT FOR PATIENT USE</b></div>`; }
@@ -5861,6 +5936,7 @@ function switchView(v){
   if(v==='track'){ if(!orders.filter(o=>!o.mine).length) seedDemo(); setTimeout(renderTrack, 0); }
   if(v==='delivery') setTimeout(renderTqPhone, 0);
   if(v==='nurse') setTimeout(renderNurse, 0);
+  if(v==='patient') setTimeout(renderWho, 0);
   if(v==='menu') setTimeout(renderMenuMgr, 0);
   if(v==='reports'){ if(!orders.filter(o=>!o.mine).length) seedDemo(); if(!sOrders.length){ seeding = true; scSimulate(4); seeding = false; $('toasts').innerHTML=''; } setTimeout(renderReports, 0); }
   document.querySelectorAll('.uchip [data-uv]').forEach(b=>b.classList.toggle('gold', b.dataset.uv===v));
@@ -6729,9 +6805,10 @@ function ptkAnimate(root){
    Kitchen supervisor, Hospitality Manager and IT: photos, prices, availability, new dishes.
    Demo: saved in this browser (kh-meal-menu). Live: a MenuItems list + a photo library in SharePoint. */
 let MM = store.get('kh-meal-menu', {items:{}, added:[]}), mmTab = 'cafe', mmAdd = null, mmTarget = null;
-const MM_TABS = [['cafe','Staff Café','Prices · availability'],['breakfast','Patient breakfast','Photos · cost'],['lunch','Patient lunch','Photos · cost'],['dinner','Patient dinner','Photos · cost']];
+const MM_TABS = [['cafe','Staff Café','Prices · availability'],['breakfast','Patient breakfast','Photos · cost'],['lunch','Patient lunch','Photos · cost'],['dinner','Patient dinner','Photos · cost'],['extras','Additional requests','All meals · availability']];
 const mmKey = (tab, cat, f) => tab==='cafe' ? 'cafe|'+f.id : `${tab}|${cat}|${f.n0||f.n}`; // the original name keeps the key stable after a rename
-const mmCats = tab => tab==='cafe' ? SC_MENU : MENUS[tab];
+const X_CATS = [{cat:'Additional requests', ar:'طلبات إضافية', items:EXTRAS}];
+const mmCats = tab => tab==='cafe' ? SC_MENU : tab==='extras' ? X_CATS : MENUS[tab];
 function mmApply(){ // put saved photos, prices and switches onto the menus
   MM.added.forEach(a=>{ const cats = mmCats(a.tab), c = cats && cats.find(x=>x.cat===a.cat); if(c && !c.items.some(x=>a.tab==='cafe' ? x.id===a.item.id : (x.n0||x.n)===a.item.n)) c.items.push(Object.assign({custom:true}, a.item)); });
   const gone = [];
@@ -6754,14 +6831,14 @@ function renderMenuMgr(){
   const cats = mmCats(mmTab), all = cats.flatMap(c=>c.items), off = all.filter(f=>f.off).length, ph = all.filter(f=>MM.items[mmKey(mmTab, cats.find(c=>c.items.includes(f)).cat, f)]?.img).length;
   $('mmKpi').innerHTML = `<span><b>${all.length}</b>dishes</span><span class="${off?'warn':''}"><b>${off}</b>not available</span><span><b>${ph}</b>with your own photo</span>`;
   const cafe = mmTab==='cafe';
-  $('mmBody').innerHTML = (mmF ? mmFormHTML() : '') + cats.map((c,ci)=>`<div class="mm-cat"><h3>${esc(c.cat)} <small>${esc(c.ar||'')}</small><button onclick="mmOpenAdd(${ci})">+ Add dish</button></h3>
+  $('mmBody').innerHTML = (mmF ? mmFormHTML() : '') + cats.map((c,ci)=>`<div class="mm-cat"><h3>${esc(c.cat)} <small>${esc(c.ar||'')}</small>${mmTab==='extras'?'':`<button onclick="mmOpenAdd(${ci})">+ Add dish</button>`}</h3>
     ${c.items.map(f=>{ const key = mmKey(mmTab,c.cat,f), mine = MM.items[key]?.img, src = mine || (cafe ? f.img : f.img);
       return `<div class="mm-row ${f.off?'off':''}">
         <div class="mm-ph" onclick="mmPick('${key.replace(/'/g,"\\'")}')" title="Upload a photo">${src?`<img src="${src}" alt="" onerror="this.remove()">`:''}${f.e||'🍽'}<i>${mine?'Change':'Upload'} photo</i></div>
         <div class="mm-nm"><b>${esc(f.n)}</b><span dir="rtl">${esc(f.ar||'')}</span><small>${cafe ? (f.k||0)+' kcal' : (f.v ? f.v[0]+' kcal · '+f.v[1]+' g carbs' : '')}${f.custom?' · added by kitchen':''}${mine?` · <a href="#" onclick="event.preventDefault();mmResetPhoto('${key.replace(/'/g,"\\'")}')">reset photo</a>`:''}</small>
-          <div class="mm-ml">${MM_MEALS.map(([m,l])=>{ const on = mmServed(mmTab,f).includes(m); return cafe ? `<button class="${on?'on':''}" onclick="mmCafeMeal('${key}','${m}')">${l}</button>` : `<span class="${on?'on':''}">${l}</span>`; }).join('')}</div></div>
+          <div class="mm-ml">${mmTab==='extras'?'':MM_MEALS.map(([m,l])=>{ const on = mmServed(mmTab,f).includes(m); return cafe ? `<button class="${on?'on':''}" onclick="mmCafeMeal('${key}','${m}')">${l}</button>` : `<span class="${on?'on':''}">${l}</span>`; }).join('')}</div></div>
         <div class="mm-pr"><label>${cafe?'Price (KWD)':'Cost per portion (KWD)'}</label><input type="number" step="0.050" min="0" value="${cafe ? (f.p!=null?f.p.toFixed(3):'') : (f.cost!=null?f.cost.toFixed(3):'')}" placeholder="${cafe?'0.000':'optional'}" onchange="mmPrice('${key.replace(/'/g,"\\'")}',this.value,${cafe})"></div>
-        <div class="mm-k"><button class="mm-ed" onclick="mmOpenEdit('${key.replace(/'/g,"\\'")}')">✎ Edit</button>${f.tag?`<small>${esc(f.tag)}</small>`:''}</div>
+        <div class="mm-k">${mmTab==='extras'?'<small>Offered with every meal</small>':`<button class="mm-ed" onclick="mmOpenEdit('${key.replace(/'/g,"\\'")}')">✎ Edit</button>`}${f.tag?`<small>${esc(f.tag)}</small>`:''}</div>
         <label class="mm-av ${f.off?'no':''}"><input type="checkbox" ${f.off?'':'checked'} onchange="mmToggle('${key.replace(/'/g,"\\'")}',!this.checked,'${esc(f.n).replace(/'/g,"\\'")}')"><i></i>${f.off?'Not available':'Available'}</label>
         ${f.custom?`<button class="mm-del" title="Delete this dish" onclick="mmDelete('${key.replace(/'/g,"\\'")}')">🗑</button>`:'<span></span>'}
       </div>`; }).join('')}</div>`).join('');
@@ -6930,6 +7007,193 @@ function mmSaveEdit(){
   audit(SESSION ? SESSION.name : 'Kitchen', `Edited dish · ${f.orig}${n!==f.orig?' → '+n:''}`);
   mmF = null; mmSave(`${n} saved`);
 }
+
+
+/* ===== WHO THE MEAL IS FOR · ADDITIONAL REQUESTS ===== */
+function xSectionHTML(){
+  return `<section class="cat" id="cat-extras"><header class="course-h"><span class="num">+</span><div><h3>Additional requests</h3><span class="ar">طلبات إضافية</span></div><span class="rule"></span><small>Optional</small></header>
+    <div class="xr-grid">${EXTRAS.map(x=>{ const q = xsel[x.id]||0, ok = xOk(x) && !x.off;
+      return `<div class="xr ${q?'in':''} ${ok?'':'lockx'}"><div class="xi">${x.img?`<img src="${x.img}" alt="">`:x.e}</div><div><b>${x.n}</b><span class="ar">${x.ar}</span><small>${x.v[0]} kcal</small></div>
+        <div class="xq">${x.off ? '<span class="xno">Not available today</span>' : !ok ? '<span class="xno">Not on your diet plan</span>' : q ? `<button onclick="xAdd('${x.id}',-1)" aria-label="Less">−</button><b>${q}</b><button onclick="xAdd('${x.id}',1)" aria-label="More">+</button>` : `<button class="add" onclick="xAdd('${x.id}',1)">+ Add</button>`}</div></div>`; }).join('')}</div></section>`;
+}
+function xAdd(id, d){
+  if(!mealOpen(meal)) return toast(`${MEALS[meal].label} ordering is closed`);
+  const x = EXTRAS.find(e=>e.id===id); if(!x || x.off || !xOk(x)) return;
+  xsel[id] = Math.max(0, Math.min(X_MAX(), (xsel[id]||0) + d)); if(!xsel[id]) delete xsel[id];
+  const sec = $('cat-extras'); if(sec) sec.outerHTML = xSectionHTML(); renderSummary();
+}
+function renderWho(){
+  if(!$('whoSw')) return;
+  $('whoSw').innerHTML = `<button class="${WHO==='patient'?'on':''}" onclick="setWho('patient')"><span class="ic">🛏</span><span><b>For the patient</b><small>Checked against the patient's diet plan</small></span></button>
+    <button class="${WHO==='guest'?'on':''}" onclick="setWho('guest')"><span class="ic">👥</span><span><b>For a companion or visitor</b><small>Delivered to the same room</small></span></button>`;
+  $('guestCard').innerHTML = WHO!=='guest' ? '' : `<div class="guest-card"><h4>Companion or visitor meal</h4><p>This meal is not part of the patient's diet plan. It is delivered to ${esc(LOC.short || 'the room')} with the patient's tray.</p>
+    <div class="guest-g"><label>Name<input id="gName" value="${esc(GUEST.name)}" placeholder="Companion or visitor name" oninput="GUEST.name=this.value;this.classList.remove('bad')"></label>
+      <label>Who is it for?<select onchange="GUEST.rel=this.value;renderSummary()"><option value="Companion" ${GUEST.rel==='Companion'?'selected':''}>Companion</option><option value="Visitor" ${GUEST.rel==='Visitor'?'selected':''}>Visitor</option></select></label>
+      <label>Number of meals<div class="g-count"><button onclick="gCount(-1)" aria-label="Fewer">−</button><b id="gCnt">${GUEST.count}</b><button onclick="gCount(1)" aria-label="More">+</button></div></label></div></div>`;
+}
+function gCount(d){ GUEST.count = Math.max(1, Math.min(4, GUEST.count + d)); $('gCnt').textContent = GUEST.count; renderSummary(); }
+function setWho(w){
+  if(WHO===w) return; WHO = w; sel = {}; xsel = {};
+  renderWho(); renderMenu(); renderStepper(); renderSummary(); renderDietBanner();
+  toast(w==='guest' ? 'Ordering for a companion or visitor' : 'Ordering for the patient');
+}
+
+
+/* ===== ARABIC VERSION (patient bedside, companions and visitors) =====
+   A language switch on the patient screens. Text is translated as it appears, so every screen,
+   pop-up and message on the patient side follows the chosen language. Staff screens stay in English. */
+let LANG = (()=>{ try{ return localStorage.getItem('kh-meal-lang') || 'en'; }catch(e){ return 'en'; } })();
+const AR_ROOTS = '#patientView, #lp, #okModal, #dishModal, #fbModal, #mbar, #rtModal, #toasts, #langBtn';
+const AR = {
+  'In-Room Dining ·':'قائمة الطعام في الغرفة','Good morning':'صباح الخير','Good afternoon':'مساء الخير','Good evening':'مساء الخير','Welcome,':'أهلاً وسهلاً،',
+  'Every tray is prepared fresh by our chefs and checked against your clinical diet. Choose one dish from each course, then tell us when you would like it served.':'تُحضَّر كل صينية طازجة على يد طهاتنا وتُراجع وفق نظامك الغذائي العلاجي. اختر طبقاً واحداً من كل فئة، ثم أخبرنا متى تودّ تقديمها.',
+  'Diabetic · Regular texture':'سكري · قوام عادي','Approved by clinical team':'معتمد من الفريق الطبي','Allergies: none recorded':'الحساسية: لا يوجد',"Today's service":'خدمة اليوم',
+  'Breakfast':'الفطور','Lunch':'الغداء','Luncheon':'الغداء','Dinner':'العشاء','· open':'· متاح','left to order':'متبقٍ للطلب','ordering closed':'الطلب مغلق','min to order':'دقيقة للطلب',
+  'Order within the window so your tray':'اطلب خلال الوقت المحدد لتصلك صينيتك','arrives at its best.':'في أفضل حال.',
+  'Select one':'اختر طبقاً واحداً','Select':'اختيار','Selected':'تم الاختيار','View dish':'عرض الطبق','✦ Dietitian’s choice':'✦ اختيار أخصائي التغذية',
+  'Not on your diet plan':'غير مناسب لنظامك الغذائي','Not available today':'غير متوفر اليوم','Service time':'وقت التقديم','When to serve':'متى نقدّمها','Delivery':'التوصيل','Delivery time':'وقت التوصيل',
+  'As soon as possible':'في أقرب وقت','Schedule a time':'حدّد موعداً','Pick a 15-minute slot':'اختر فترة 15 دقيقة','Away now? Keep my tray for later':'لست في الغرفة الآن؟ احتفظوا بصينيتي لوقت لاحق',
+  'Choose a delivery time':'اختر وقت التوصيل','Deliver my tray at':'أوصلوا صينيتي الساعة','Late delivery':'توصيل متأخر','Late tray:':'صينية مؤجلة:','Reason':'السبب','(helps the kitchen plan)':'(يساعد المطبخ في التخطيط)',
+  'In a procedure / scan':'في إجراء طبي / أشعة','Dialysis session':'جلسة غسيل كلى','Fasting for a test':'صائم لإجراء فحص','Resting / sleeping':'يستريح / نائم','Physiotherapy':'علاج طبيعي','Not hungry yet':'لا أشعر بالجوع بعد',
+  'Your selection ·':'اختياراتك','One dish from each course':'طبق واحد من كل فئة','Not selected':'لم يتم الاختيار','kcal this meal':'سعرة حرارية لهذه الوجبة','Guide: up to 650 kcal per meal':'الحد الإرشادي: حتى 650 سعرة لكل وجبة',
+  'Carbohydrates':'الكربوهيدرات','Protein':'البروتين','target':'الهدف','Fat':'الدهون','Sodium':'الصوديوم','Potassium':'البوتاسيوم','Phosphorus':'الفوسفور','Calories':'السعرات','Energy':'الطاقة',
+  'Carbs · g':'كربوهيدرات · غ','Protein · g':'بروتين · غ','Fat · g':'دهون · غ','Sodium · mg':'صوديوم · ملغ','Potassium · mg':'بوتاسيوم · ملغ','Phos. · mg':'فوسفور · ملغ','Diet checked':'تم التحقق من النظام الغذائي',
+  'Food photos: Unsplash & Pexels (free licence), for illustration only. Per-meal guides and nutrient values are illustrative only and must be validated by the dietetics team before live use.':'صور الأطعمة للتوضيح فقط. الحدود الإرشادية والقيم الغذائية تقديرية ويجب اعتمادها من فريق التغذية قبل الاستخدام الفعلي.',
+  'Prepared fresh in our kitchen. Values are sample estimates for this demonstration.':'يُحضَّر طازجاً في مطبخنا. القيم تقديرية لأغراض العرض.',
+  'Reset selections':'مسح الاختيارات','Send order to kitchen →':'إرسال الطلب إلى المطبخ ←','Send order →':'إرسال الطلب ←','Review tray':'مراجعة الصينية','Continue →':'متابعة ←','Continue to menu →':'المتابعة إلى القائمة ←','Change':'تغيير','Done':'تم','Close':'إغلاق','Continue browsing':'متابعة التصفح',
+  'Where should we deliver?':'أين نوصل وجبتك؟','Meal delivery · توصيل الوجبات':'توصيل الوجبات','Floors · الطوابق':'الطوابق','Choose a floor':'اختر الطابق','Pick your floor, then your room.':'اختر الطابق ثم رقم الغرفة.','Floors are on the left':'الطوابق في القائمة الجانبية',
+  'No room selected':'لم يتم اختيار غرفة','Deliver to · التوصيل إلى':'التوصيل إلى','Deliver to':'التوصيل إلى','Room · غرفة':'غرفة','Patient Rooms':'غرف المرضى','MRN · الرقم الطبي':'الرقم الطبي','Patient name · اسم المريض':'اسم المريض',
+  'Full name':'الاسم الكامل','e.g. 1023456':'مثال: 1023456','Kitchen':'المطبخ','You':'أنت','Now':'الآن','Clinic reception':'استقبال العيادة',
+  'Order received':'تم استلام الطلب','Preparing':'قيد التحضير','Ready':'جاهز','On the way':'في الطريق','Delivered':'تم التوصيل',
+  "We've received your order and sent it to the kitchen.":'استلمنا طلبك وأرسلناه إلى المطبخ.','Our chefs are preparing your meal.':'يقوم طهاتنا بتحضير وجبتك.','Our chefs prepared your meal.':'أعدّ طهاتنا وجبتك.',
+  'Your tray is packed and waiting for a tray runner.':'صينيتك جاهزة بانتظار موظف التوصيل.','Your tray was packed and checked.':'تم تجهيز صينيتك والتحقق منها.','Enjoy your meal!':'بالهناء والشفاء!','Enjoy your meal — صحة وعافية':'بالهناء والشفاء — صحة وعافية',
+  'The kitchen has your order':'وصل طلبك إلى المطبخ','Your meal is being prepared':'يتم تحضير وجبتك','Your tray is ready':'صينيتك جاهزة','Your tray is on its way to you':'صينيتك في الطريق إليك',
+  '★ Rate your meal':'★ قيّم وجبتك','Thank you for your feedback':'شكراً على ملاحظاتك','How was your meal?':'كيف كانت وجبتك؟','Tap a star to rate · اضغط على النجوم للتقييم':'اضغط على النجوم للتقييم','Maybe later':'لاحقاً',
+  'Thank you — bon appétit':'شكراً لك — بالهناء والشفاء','Thank you — shukran!':'شكراً لك!','Thank you for telling us':'شكراً لإخبارنا','Submit feedback':'إرسال التقييم','What did you enjoy?':'ما الذي أعجبك؟','What could we improve?':'ما الذي يمكننا تحسينه؟',
+  'Add a comment for our chefs (optional) · أضف تعليقاً':'أضف تعليقاً لطهاتنا (اختياري)','Taste':'الطعم','Temperature':'درجة الحرارة','Presentation':'التقديم','On-time delivery':'التوصيل في الوقت',
+  'Delicious':'لذيذ','Served hot':'قُدّم ساخناً','Perfect portion':'كمية مناسبة','Beautifully presented':'تقديم جميل','Polite tray runner':'موظف توصيل لطيف','Too cold':'بارد جداً','Too salty':'مالح جداً','Bland taste':'طعم باهت','Small portion':'كمية قليلة','Wrong item':'صنف خاطئ','Runner was rushed':'الموظف كان مستعجلاً',
+  'Poor · ضعيف':'ضعيف','Fair · مقبول':'مقبول','Good · جيد':'جيد','Very good · جيد جداً':'جيد جداً','Excellent · ممتاز':'ممتاز',
+  'Your feedback goes straight to our chefs and helps us serve you better.':'تصل ملاحظاتك مباشرة إلى طهاتنا وتساعدنا على خدمتك بشكل أفضل.','We are sorry your meal was not right. Our Food Services supervisor has been notified and will visit you shortly.':'نأسف لأن وجبتك لم تكن كما ينبغي. تم إبلاغ مشرف خدمات الطعام وسيزورك قريباً.',
+  'Track my tray runner · تتبع الصينية':'تتبّع موظف التوصيل','Track your tray runner':'تتبّع موظف التوصيل','Your tray · صينيتك':'صينيتك','Live · updates as runners tap each floor':'مباشر · يتحدّث عند وصول الموظف إلى كل طابق','Close ✕':'إغلاق ✕',
+  'Leaving the kitchen':'يغادر المطبخ','On your floor now':'وصل إلى طابقك','No order yet.':'لا يوجد طلب بعد.','Your tray is on its way.':'صينيتك في الطريق.',
+  'Your':'وجبة','is now in the kitchen queue. You can follow its progress at the top of this screen.':'أصبحت الآن في قائمة المطبخ. يمكنك متابعة حالتها أعلى هذه الشاشة.',
+  'For the patient':'للمريض',"Checked against the patient's diet plan":'وفق النظام الغذائي للمريض','For a companion or visitor':'لمرافق أو زائر','Delivered to the same room':'تُوصَّل إلى نفس الغرفة',
+  'Companion or visitor meal':'وجبة مرافق أو زائر','Name':'الاسم','Who is it for?':'لمن الوجبة؟','Companion':'مرافق','Visitor':'زائر','Number of meals':'عدد الوجبات','Companion or visitor name':'اسم المرافق أو الزائر',
+  'Additional requests':'طلبات إضافية','Optional':'اختياري','+ Add':'+ إضافة','Additional request':'طلب إضافي',
+  'Ordering for a companion or visitor':'الطلب لمرافق أو زائر','Ordering for the patient':'الطلب للمريض','Please enter the companion or visitor name':'يرجى إدخال اسم المرافق أو الزائر',
+  'Your dietitian has not included this dish today':'لم يُدرج أخصائي التغذية هذا الطبق اليوم','Sorry, this dish is not available today':'عذراً، هذا الطبق غير متوفر اليوم',
+  'High protein':'غني بالبروتين','Omega-3':'أوميغا 3','Hearty':'مُشبع','Low GI':'منخفض السكر','Comfort':'مريح','Classic':'كلاسيكي','Fresh':'طازج','Light':'خفيف','Mediterranean':'متوسطي','Soothing':'مهدّئ','Warm':'دافئ',
+  'Sugar-free':'خالٍ من السكر','Sweet treat':'حلوى','Vitamin C':'فيتامين C','Calcium':'كالسيوم','Probiotic':'بروبيوتيك','Natural':'طبيعي','Plant protein':'بروتين نباتي','Simple':'بسيط','High fibre':'غني بالألياف',
+  'breakfast':'الفطور','lunch':'الغداء','dinner':'العشاء','✓ On your tray':'✓ في صينيتك','See kitchen screen →':'عرض شاشة المطبخ ←',
+  'You can still send the order — it will be flagged for the dietitian to review. Try brown rice → bread, or apple → sugar-free jelly.':'يمكنك إرسال الطلب، وسيُحال إلى أخصائي التغذية للمراجعة. جرّب الخبز بدلاً من الأرز البني، أو الجيلي الخالي من السكر بدلاً من التفاح.',
+  'You can still send the order — it will be flagged for the dietitian to review. Try oatmeal → whole wheat toast, or dates → seasonal fruit.':'يمكنك إرسال الطلب، وسيُحال إلى أخصائي التغذية للمراجعة. جرّب توست القمح الكامل بدلاً من الشوفان، أو الفاكهة الموسمية بدلاً من التمر.',
+  'You can still send the order — it will be flagged for the dietitian to review. Try roast potatoes → steamed vegetables, or muhallabia → sugar-free jelly.':'يمكنك إرسال الطلب، وسيُحال إلى أخصائي التغذية للمراجعة. جرّب الخضار المطهوة على البخار بدلاً من البطاطس المحمصة، أو الجيلي الخالي من السكر بدلاً من المهلبية.',
+  'Kuwaiti classic':'طبق كويتي','Grilled':'مشوي','Soft':'طري','New':'جديد','English':'English','Patient Meal Ordering ·':'طلب الوجبات'
+};
+const AR_MEAL = {Breakfast:'الفطور', Lunch:'الغداء', Luncheon:'الغداء', Dinner:'العشاء'};
+function arData(){ // dish, course, floor and area names from the menus themselves
+  const m = {};
+  Object.values(MENUS).forEach(cs=>cs.forEach(c=>{ if(c.ar) m[c.cat] = c.ar; c.items.forEach(f=>{ if(f.ar) m[f.n] = f.ar; if(f.d && f.da) m[f.d] = f.da; }); }));
+  EXTRAS.forEach(x=>{ m[x.n] = x.ar; });
+  LP_FLOORS.forEach(f=>{ m[f.n] = f.ar; f.areas.forEach(a=>{ if(a.ar) m[a.n] = a.ar; }); m[f.areas.map(a=>a.n).join(' · ')] = f.areas.map(a=>a.ar||a.n).join(' · '); });
+  return m;
+}
+let AR_DATA = null;
+const arT = t => AR[t] ?? (AR_DATA || (AR_DATA = arData()))[t];
+const arOrd = n => `الطابق ${n}`;
+const AR_PAT = [
+  [/^(\d+) kcal · (\d+) g carbs · (\d+) g protein$/, (m,a,b,c)=>`${a} سعرة · ${b} غ كربوهيدرات · ${c} غ بروتين`],
+  [/^(\d+) kcal$/, (m,a)=>`${a} سعرة`],
+  [/^Choose (\d+) more items?$/, (m,a)=> a==='1' ? 'اختر طبقاً واحداً آخر' : `اختر ${a} أطباق أخرى`],
+  [/^(\d+) of 5 courses chosen$/, (m,a)=>`تم اختيار ${a} من 5 فئات`],
+  [/^(\d+) rooms$/, (m,a)=>`${a} غرفة`],
+  [/^Course ([IVX]+) · (.+?) ·$/, (m,a,b)=>`الفئة ${a} · ${arT(b)||b}`],
+  [/^Your (Breakfast|Luncheon|Dinner) Tray$/, (m,a)=>`صينية ${AR_MEAL[a]}`],
+  [/^(Breakfast|Lunch|Dinner) menu · (.+)$/, (m,a,b)=>`قائمة ${AR_MEAL[a]} · ${b}`],
+  [/^(Breakfast|Lunch|Dinner) ordering closed · (.+)$/, (m,a,b)=>`الطلب مغلق لوجبة ${AR_MEAL[a]} · ${arTx(b)}`],
+  [/^(Breakfast|Lunch|Dinner) ordering is closed(?: · (.+))?$/, (m,a,b)=>`الطلب مغلق لوجبة ${AR_MEAL[a]}${b?' · '+arTx(b):''}`],
+  [/^(Breakfast|Lunch|Dinner) orders are taken from (.+) to (.+?)\. (.+)\.$/, (m,a,b,c,d)=>`يُستقبل طلب ${AR_MEAL[a]} من ${b} إلى ${c}. ${arTx(d)}.`],
+  [/^Order until (.+)$/, (m,a)=>`الطلب حتى ${a}`], [/^Opens at (.+)$/, (m,a)=>`يفتح الساعة ${a}`], [/^Closed · opens (.+) tomorrow$/, (m,a)=>`مغلق · يفتح غداً الساعة ${a}`],
+  [/^ORDER #(\d+)$/, (m,a)=>`طلب رقم ${a}`],
+  [/^ORDER #(\d+) · (.*)$/, (m,a,b)=>`طلب رقم ${a} · ${b.replace('ASAP','في أقرب وقت').replace('approx.','تقريباً').replace('Delivered','تم التوصيل').replace('Late delivery','توصيل متأخر').replace('Scheduled','مجدول')}`],
+  [/^Order #(\d+) is now (.+)$/, (m,a,b)=>`الطلب رقم ${a} ${({'preparing':'قيد التحضير','ready for pickup':'جاهز للاستلام','on the way to you':'في الطريق إليك','delivered':'تم توصيله','received':'تم استلامه'})[b]||b}`],
+  [/^Order #(\d+) · Room (.+)$/, (m,a,b)=>`طلب رقم ${a} · غرفة ${b}`],
+  [/^New meal order #(\d+) · (.+)$/, (m,a,b)=>`طلب وجبة جديد رقم ${a} · ${arTx(b)}`],
+  [/^Room (\S+) · (.+)$/, (m,a,b)=>`غرفة ${a} · ${arT(b)||b}`], [/^Room (\S+)$/, (m,a)=>`غرفة ${a}`], [/^🛏 Room (.+)$/, (m,a)=>`🛏 غرفة ${a}`],
+  [/^(.+) · (Ground Floor|First Floor|Second Floor|Third Floor|Fourth Floor|Fifth Floor|Sixth Floor|Seventh Floor|Eighth Floor|Ninth Floor|Tenth Floor)$/, (m,a,b)=>`${arT(a)||a} · ${arT(b)||b}`],
+  [/^MRN (.+)$/, (m,a)=>`الرقم الطبي ${a}`],
+  [/^(.+) is bringing your tray to Room (\S+)$/, (m,a,b)=>`${a} يحضر صينيتك إلى الغرفة ${b}`], [/^(.+) is bringing your tray\.?$/, (m,a)=>`${a} يحضر صينيتك.`], [/^Brought by (.+)\.$/, (m,a)=>`أحضرها ${a}.`],
+  [/^On (\d+)(?:st|nd|rd|th) Floor · your floor is next$/, (m,a)=>`في ${arOrd(a)} · طابقك هو التالي`], [/^On (\d+)(?:st|nd|rd|th) Floor · (\d+) floors to go$/, (m,a,b)=>`في ${arOrd(a)} · باقي ${b} طوابق`],
+  [/^On Ground Floor · (.+)$/, (m,a)=>`في الطابق الأرضي · ${arTx(a)}`], [/^On (\d+)(?:st|nd|rd|th) Floor · coming down to you$/, (m,a)=>`في ${arOrd(a)} · ينزل إليك`],
+  [/^your floor is next$/, ()=>'طابقك هو التالي'], [/^(\d+) floors to go$/, (m,a)=>`باقي ${a} طوابق`],
+  [/^Estimated arrival (.+)$/, (m,a)=>`الوصول المتوقع ${a}`], [/^in (\d+) min$/, (m,a)=>`خلال ${a} دقيقة`], [/^(\d+) min late$/, (m,a)=>`متأخر ${a} دقيقة`],
+  [/^Approx\. (.+)$/, (m,a)=>`تقريباً ${a}`], [/^As soon as possible · approx\. (.+)$/, (m,a)=>`في أقرب وقت · تقريباً ${a}`],
+  [/^Delivery as soon as possible · approx\. (.+)$/, (m,a)=>`التوصيل في أقرب وقت · تقريباً ${a}`], [/^Late delivery at (.+?)(?: · (.+))?$/, (m,a,b)=>`توصيل متأخر الساعة ${a}${b?' · '+(arT(b)||b):''}`],
+  [/^Delivery scheduled for (.+)$/, (m,a)=>`التوصيل مجدول الساعة ${a}`], [/^Served (.+)$/, (m,a)=>`التقديم ${a}`],
+  [/^your meal will be prepared fresh and delivered at (.+) ·$/, (m,a)=>`ستُحضَّر وجبتك طازجة وتوصَّل الساعة ${a}`],
+  [/^(\d+) × (.+)$/, (m,a,b)=>`${a} × ${arT(b)||b}`],
+  [/^Send (\d+) (companion|visitor) meals? →$/, (m,a,b)=>`إرسال ${a} ${a==='1'?'وجبة':'وجبات'} ${b==='visitor'?'للزائر':'للمرافق'} ←`],
+  [/^(Companion|Visitor) tray(?: ×(\d+))?$/, (m,a,b)=>`صينية ${a==='Visitor'?'الزائر':'المرافق'}${b?' ×'+b:''}`],
+  [/^This meal is not part of the patient's diet plan\. It is delivered to (.+) with the patient's tray\.$/, (m,a)=>`هذه الوجبة ليست ضمن النظام الغذائي للمريض، وتُوصَّل إلى ${arTx(a)} مع صينية المريض.`],
+  [/^(\d+) kcal · (.+)$/, (m,a,b)=>`${a} سعرة · ${arTx(b)}`], [/^late delivery (.+)$/, (m,a)=>`توصيل متأخر ${a}`], [/^served (.+)$/, (m,a)=>`التقديم ${a}`], [/^as soon as possible$/, ()=>'في أقرب وقت'],
+  [/^(\d+)h (\d+)m$/, (m,a,b)=>`${a}س ${b}د`],
+  [/^\+(\d+) hours?$/, (m,a)=> a==='1' ? '+ساعة' : `+${a} ساعات`], [/^\/ (\d+) mg$/, (m,a)=>`/ ${a} ملغ`], [/^\/ (\d+) g$/, (m,a)=>`/ ${a} غ`],
+  [/^Above the diabetic meal guide for (.*)\.$/, (m,a)=>`أعلى من الحد الإرشادي لمرضى السكري في: ${a.split(' & ').filter(Boolean).map(x=>({carbohydrates:'الكربوهيدرات',fat:'الدهون',sodium:'الصوديوم',potassium:'البوتاسيوم',phosphorus:'الفوسفور',protein:'البروتين'})[x]||x).join('، ')}.`],
+  [/^Late delivery · (.+)$/, (m,a)=>`توصيل متأخر · ${a}`], [/^Scheduled · (.+)$/, (m,a)=>`مجدول · ${a}`], [/^ASAP · (.+)$/, (m,a)=>`في أقرب وقت · ${a}`],
+  [/^(.+) · Tray runner$/, (m,a)=>`${a} · موظف التوصيل`], [/^(Breakfast|Lunch|Dinner)$/, (m,a)=>AR_MEAL[a]],
+];
+function arTx(t){
+  const k = t.trim(); if(!k || !/[A-Za-z]/.test(k)) return t;
+  let out = arT(k);
+  if(out==null) for(const [re, fn] of AR_PAT){ const m = k.match(re); if(m){ out = fn(...m); break; } }
+  if(out==null){ const m = k.match(/^([^A-Za-z]+?)\s*([A-Za-z].*)$/); if(m && (arT(m[2]) || AR_PAT.some(([re])=>re.test(m[2])))) out = m[1] + ' ' + arTx(m[2]).trim(); }
+  if(out==null) out = k; // times still switch to ص / م
+  if(out===k && !/(AM|PM)\b/.test(k)) return t;
+  return t.replace(k, out).replace(/(\d{1,2}:\d{2})\s?AM\b/g, '$1 ص').replace(/(\d{1,2}:\d{2})\s?PM\b/g, '$1 م');
+}
+const AR_ORIG = new WeakMap();
+function arNode(n){
+  if(n.nodeType===3){ const v = n.nodeValue; if(!/[A-Za-z]/.test(v)) return; const t = arTx(v); if(t!==v){ if(!AR_ORIG.has(n)) AR_ORIG.set(n, v); n.nodeValue = t; } return; }
+  if(n.nodeType!==1 || n.closest('script,style')) return;
+  if(n.placeholder && /[A-Za-z]/.test(n.placeholder)){ const t = arTx(n.placeholder); if(t!==n.placeholder){ n.dataset.phEn = n.placeholder; n.placeholder = t; } }
+  n.querySelectorAll('[placeholder]').forEach(arNode);
+  const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; const list = []; while(x = w.nextNode()) list.push(x); list.forEach(arNode);
+}
+let arBusy = false;
+const arObs = new MutationObserver(ms=>{ if(LANG!=='ar' || arBusy) return; arBusy = true;
+  try{ ms.forEach(m=>{ const el = m.target.nodeType===1 ? m.target : m.target.parentElement; if(!el || !el.closest(AR_ROOTS)) return;
+    if(m.type==='characterData') arNode(m.target); else m.addedNodes.forEach(arNode); }); } finally { arBusy = false; } });
+arObs.observe(document.body, {subtree:true, childList:true, characterData:true});
+function arAll(){ arBusy = true; try{ document.querySelectorAll(AR_ROOTS).forEach(arNode); } finally { arBusy = false; } }
+function arRestore(){
+  document.querySelectorAll(AR_ROOTS).forEach(r=>{ const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT); let x; while(x = w.nextNode()){ if(AR_ORIG.has(x)){ x.nodeValue = AR_ORIG.get(x); AR_ORIG.delete(x); } }
+    r.querySelectorAll('[data-ph-en]').forEach(e=>{ e.placeholder = e.dataset.phEn; delete e.dataset.phEn; }); });
+}
+function setLang(l){
+  LANG = l; try{ localStorage.setItem('kh-meal-lang', l); }catch(e){}
+  AR_DATA = null; arApplyDir();
+  if(l==='ar') arAll(); else arRestore();
+  // redraw the dynamic parts so they come back in the chosen language
+  try{ renderWho(); renderMenu(); renderStepper(); renderSummary(); renderSlots(); renderTracker(); applyMealLabels(); applyLoc(); cutoffTick(); renderDietBanner(); if(!$('lp').classList.contains('hidden') && lpF) lpPickF(lpF.id); }catch(e){}
+  if(l==='ar') arAll();
+}
+function arApplyDir(){
+  const ar = LANG==='ar';
+  document.body.classList.toggle('lang-ar', ar);
+  document.querySelectorAll('#patientView, #lp, #okModal .dialog, #dishModal, #fbModal, #mbar, #rtModal .rt-pg').forEach(e=>e.setAttribute('dir', ar ? 'rtl' : 'ltr'));
+  const b = $('langBtn'); if(b) b.innerHTML = ar ? '<span>English</span>' : '<span>العربية</span>';
+}
+function langBtnPos(){
+  const b = $('langBtn'); if(!b) return;
+  const lpOpenNow = !$('lp').classList.contains('hidden'), patient = view==='patient' && !STAFF_ONLY;
+  b.style.display = (patient || lpOpenNow) ? '' : 'none';
+  const chip = $('uchip'), ar = LANG==='ar';
+  b.classList.toggle('solid', lpOpenNow && innerWidth < 1000);
+  if(lpOpenNow){ b.style.top = 'auto'; b.style.bottom = innerWidth < 1000 ? '104px' : '24px'; b.style.left = ar ? 'auto' : '24px'; b.style.right = ar ? '24px' : 'auto'; }
+  else { b.style.top = '18px'; b.style.bottom = 'auto'; b.style.left = 'auto'; b.style.right = chip && !chip.classList.contains('hidden') ? (chip.offsetWidth + 40)+'px' : '24px'; }
+}
+setInterval(langBtnPos, 700);
+arApplyDir(); if(LANG==='ar') setTimeout(()=>setLang('ar'), 0);
 
 /* --- manager live map --- */
 function renderTrack(){
