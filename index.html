@@ -562,6 +562,8 @@ body.lang-ar #patientView h2,body.lang-ar #patientView h3,body.lang-ar #patientV
 body.lang-ar #patientView [dir],body.lang-ar #patientView{text-align:right}
 body.lang-ar #patientView .tray-eyebrow,body.lang-ar #patientView .course-h small,body.lang-ar #lp .lp-k{letter-spacing:0}
 body.lang-ar .ptk-path{direction:ltr}
+body.lang-ar #lp .lp-f, body.lang-ar #lp .lp-f *{text-align:right}
+body.lang-ar #patientView, body.lang-ar #lp, body.lang-ar #okModal, body.lang-ar #dishModal, body.lang-ar #fbModal, body.lang-ar #rtModal{text-align:right}
 body.lang-ar #patientView .lux-greet{font-style:normal;margin-bottom:10px;line-height:1.3}
 body.lang-ar #patientView .lux-in h2{line-height:1.25}
 /* patient: follow the tray runner */
@@ -717,6 +719,17 @@ body.lang-ar #patientView .lux-in h2{line-height:1.25}
 .tk-st{font-weight:700;font-size:12px;white-space:nowrap}.tk-st.k{color:#2B7BBF}.tk-st.f{color:#212A5F}.tk-st.o{color:#9AA8BE}.tk-st.i{color:#B26B00}
 .tk-rt{display:flex;flex-wrap:wrap;gap:3px;align-items:center;font-size:11px;color:#9AA8BE}
 .tk-rt span{background:#EAF4FC;color:#1F5F98;border-radius:6px;padding:2px 6px;font-weight:700}
+.tk-act .wifi{background:linear-gradient(135deg,#2E86DE,#4FA8E0);color:#fff;border-color:transparent;font-weight:700}
+.tk-act .wifi:disabled{opacity:.6;cursor:default}
+.wf-ban{margin:0 0 16px;display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:18px;background:linear-gradient(135deg,#1F2A6B,#2E4BA0);color:#fff;box-shadow:0 10px 30px rgba(31,42,107,.25)}
+.wf-ban .n{flex:none;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center;font:800 18px 'Fira Sans',sans-serif}
+.wf-ban b{display:block;font-size:16px}.wf-ban span{font-size:13px;opacity:.85}
+.wf-ban .dots{margin-left:auto;display:flex;gap:6px}.wf-ban .dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25)}.wf-ban .dots i.on{background:#7FD3FF}
+.wf-feed{display:grid;gap:6px;max-height:230px;overflow:auto;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;color:#3B4A6B}
+.wf-feed div{padding:7px 10px;border-radius:10px;background:#F3F7FC;border-left:3px solid #4FA8E0;animation:wfIn .45s ease both}
+.wf-feed div.app{border-left-color:#22A06B}.wf-feed b{color:#1F2A6B}
+@keyframes wfIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.tk-pin.wf{box-shadow:0 0 0 3px #7FD3FF,0 6px 16px rgba(46,134,222,.45)}
 .tk-log{display:grid;gap:6px;max-height:210px;overflow:auto;font-size:12.5px;color:#5B6B8C}
 .tk-log div{display:flex;gap:10px}.tk-log b{color:#212A5F;min-width:42px}
 .tk-note{font-size:12px;color:#7A8DA8;margin:14px 2px 0}
@@ -947,7 +960,7 @@ main{max-width:1320px;margin:auto;padding:26px 24px 60px}
 /* ===== KITCHEN (dark KDS) ===== */
 body.kds{background:#0E1230}
 body.kds .strip{background:#1A1F48;color:#C5CBF5;border-color:#262C5E}
-#kitchenView{color:#E8EAF8}
+#kitchenView{color:#E8EAF8;max-width:1680px}
 .kh-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
 .kh-head h2{margin:0;font-size:28px}
 .kh-head p{margin:4px 0 0;color:#9AA0C6;font-size:14px}
@@ -1540,6 +1553,15 @@ body.kds footer{color:#5D6394}
 .rr-card small{display:block;font-style:normal;font-size:11px;color:#9AA0C6;margin-top:2px}
 .fa-staff{border-top:1px dashed #D3E3F0;padding-top:8px;margin-top:2px}
 .av3{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:var(--gold-2);font-style:normal;font-size:10px;font-weight:800;margin-right:6px;vertical-align:middle}
+.kx{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}
+.kx .fbk{grid-template-columns:1fr;margin:0;position:sticky;top:16px;gap:16px;padding:16px}
+.kx .fbk>div+div{padding-top:14px;border-top:1px solid #242A5C}
+.kx .fbk-score b{font-size:40px}
+.kx .fbk-rec>div:nth-child(n+4){display:none}
+.kx .board{gap:12px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.kx .board .col{min-width:0}
+@media (max-width:1560px){.kx{grid-template-columns:minmax(0,1fr) 250px}.kx .tk li{flex-direction:column;gap:0;padding:4px 0}.kx .tk li span{min-width:0;font-size:11px}.kx .tk{padding:12px}.kx .col{padding:10px}}
+@media (max-width:1200px){.kx{grid-template-columns:1fr}.kx .fbk{position:static;grid-template-columns:repeat(2,1fr)}.kx .fbk>div+div{border-top:0;padding-top:0}}
 .fbk-run{display:block;margin-top:8px;font-size:12px;color:#C5CBF5}.fbk-score .fbk-run b{display:inline;font-size:12px;line-height:inherit;color:#9DD3F5}
 
 
@@ -2137,8 +2159,10 @@ body:not(.one-view) .uchip .nm,body:not(.one-view) .uchip button span{display:no
     </div>
   </div>
   <div class="stats" id="stats"></div>
-  <div class="fbk" id="fbPanel"></div>
+  <div class="kx">
   <div class="board" id="board"></div>
+  <aside class="fbk" id="fbPanel"></aside>
+  </div>
 </main>
 
 <!-- ===== TV DASHBOARD ===== -->
@@ -2323,15 +2347,17 @@ body:not(.one-view) .uchip .nm,body:not(.one-view) .uchip button span{display:no
 <main id="trackView" class="hidden">
   <div class="tk-hero">
     <div><button class="tk-back hidden" id="tkBack" onclick="rtBackGo()">← Back</button><div class="kick">Tray runners · تتبع موظفي التوصيل</div><h2>Runner live map</h2>
-    <p>Runners tap the floor button on their phone as they step out of the lift. B1 puts them back in the kitchen and starts a new trolley run. A tray can only be marked delivered once the runner is checked in on that floor.</p></div>
-    <div class="tk-act"><button class="live" id="tkLive" onclick="tqToggleLive()"><i></i>Demo movement</button><button onclick="renderTrack()">↻ Refresh</button><button onclick="tqStickers()" title="Optional: QR stickers by the lifts"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>QR stickers (optional)</button></div>
+    <p>Live system: each runner's floor updates automatically from the hospital Extreme Wi-Fi (the access point their phone is connected to). The floor buttons stay as a backup. B1 puts them back in the kitchen and starts a new trolley run. A tray can only be marked delivered once the runner is checked in on that floor.</p></div>
+    <div class="tk-act"><button class="wifi" id="wfBtn" onclick="wfDemo()">📶 Wi-Fi demo · B1 → 8F → B1</button><button class="live" id="tkLive" onclick="tqToggleLive()"><i></i>Demo movement</button><button onclick="renderTrack()">↻ Refresh</button><button onclick="tqStickers()" title="Optional: QR stickers by the lifts"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>QR stickers (optional)</button></div>
   </div>
+  <div class="wf-ban hidden" id="wfBan"></div>
   <div class="tk-kpi" id="tkKpi"></div>
   <div class="tk-grid">
     <div class="tk-card"><h3>Building · B1 to 10th floor</h3><p class="h3s">Where each runner is now · minutes since they checked in</p>
       <div class="tk-leg"><span><i style="background:#212A5F"></i>Morning 06:00–18:00</span><span><i style="background:#4FA8E0"></i>Evening 13:00–22:00</span><span><i style="background:#FFF8EC;border:1px solid #F0C27A"></i>On one floor more than 15 min</span></div>
       <div class="tk-bldw"><div class="tk-bld" id="tkBld"></div><div class="tk-pins" id="tkPins"><div class="tk-shaft" id="tkShaft"></div></div></div></div>
-    <div style="display:grid;gap:18px">
+    <div style="display:grid;gap:18px;align-content:start">
+      <div class="tk-card wf-card hidden" id="wfCard"><h3>📶 Extreme Wi-Fi feed</h3><p class="h3s">Events from ExtremeCloud IQ · the floor comes from the access point the runner's phone is connected to</p><div class="wf-feed" id="wfFeed"></div></div>
       <div class="tk-card"><h3>Runners</h3><p class="h3s">10 runners · two overlapping shifts (13:00–18:00 all on duty)</p><div style="overflow:auto"><table class="tk-tbl" id="tkTbl"></table></div></div>
       <div class="tk-card"><h3>Recent check-ins</h3><p class="h3s">Floor taps by runners</p><div class="tk-log" id="tkLog"></div></div>
     </div>
@@ -6529,7 +6555,7 @@ function tqMove(r, code, src){
   if(code==='B1') r.route = ['B1'];                         // back in the kitchen: new trolley run
   else if(r.floor!==code){ r.route = (r.route||['B1']).concat(code).slice(-6); }
   r.floor = code;
-  TRK.log.unshift({t:r.at, id:r.id, f:code, src, on:wasOff}); TRK.log = TRK.log.slice(0,40);
+  TRK.log.unshift({t:r.at, id:r.id, f:code, src, on:wasOff, ap:r.ap||undefined}); TRK.log = TRK.log.slice(0,40);
   tqSave(); if(view==='patient' && orders.some(o=>o.mine && o.status==='OUT')) setTimeout(renderTracker, 0);
 }
 function tqScan(code, src){
@@ -6765,7 +6791,7 @@ function tkPlace(on, me, per){
       const x = lane.left - box.left + (i % per) * 104, y = rb.top - box.top + 9 + Math.floor(i / per) * 40;
       let el = W.querySelector(`.tk-pin[data-id="${r.id}"]`), fresh = !el;
       if(!el){ el = document.createElement('span'); el.dataset.id = r.id; W.appendChild(el); }
-      el.className = `tk-pin ${r.shift==='E'?'ev':''} ${tqIdle(r)?'idle':''} ${r.name===me?'me':''}`;
+      el.className = `tk-pin ${r.shift==='E'?'ev':''} ${tqIdle(r)?'idle':''} ${r.name===me?'me':''} ${WF.on&&r.id===WF.id?'wf':''}`;
       el.title = `${r.name} · ${TQ_SHIFT[r.shift].h} · ${r.route.join(' → ')}`;
       const prev = TK_POS[r.id], up = prev && TQ_FLOORS.indexOf(c) < TQ_FLOORS.indexOf(prev.f);
       el.innerHTML = `<span class="a">${ini(r.name)}</span>${r.id}<span class="dir">${up?'▲':'▼'}</span><small>${tqIdle(r)?'⚠ ':''}${Math.max(0,Math.floor((Date.now()-r.at)/60000))}m</small>`;
@@ -7186,10 +7212,12 @@ function arApplyDir(){
 function langBtnPos(){
   const b = $('langBtn'); if(!b) return;
   const lpOpenNow = !$('lp').classList.contains('hidden'), patient = view==='patient' && !STAFF_ONLY;
-  b.style.display = (patient || lpOpenNow) ? '' : 'none';
+  const lg = $('login'), onLogin = lg && !lg.classList.contains('hidden') && getComputedStyle(lg).display !== 'none';
+  b.style.display = !onLogin && (patient || lpOpenNow) ? '' : 'none';
   const chip = $('uchip'), ar = LANG==='ar';
-  b.classList.toggle('solid', lpOpenNow && innerWidth < 1000);
-  if(lpOpenNow){ b.style.top = 'auto'; b.style.bottom = innerWidth < 1000 ? '104px' : '24px'; b.style.left = ar ? 'auto' : '24px'; b.style.right = ar ? '24px' : 'auto'; }
+  b.classList.toggle('solid', lpOpenNow);
+  if(lpOpenNow && innerWidth >= 1000){ b.style.top = '28px'; b.style.bottom = 'auto'; b.style.left = ar ? '24px' : 'auto'; b.style.right = ar ? 'auto' : '24px'; }
+  else if(lpOpenNow){ b.style.top = 'auto'; b.style.bottom = '104px'; b.style.left = ar ? 'auto' : '24px'; b.style.right = ar ? '24px' : 'auto'; }
   else { b.style.top = '18px'; b.style.bottom = 'auto'; b.style.left = 'auto'; b.style.right = chip && !chip.classList.contains('hidden') ? (chip.offsetWidth + 40)+'px' : '24px'; }
 }
 setInterval(langBtnPos, 700);
@@ -7217,10 +7245,10 @@ function renderTrack(){
   $('tkTbl').innerHTML = `<tr><th>Runner</th><th>Shift</th><th>Status</th><th class="hs">Trolley route</th><th>Updated</th></tr>` + sorted2.map(r=>{
     const s = !r.duty ? ['o','Off duty'] : tqIdle(r) ? ['i',`Idle on ${r.floor}`] : r.floor==='B1' ? ['k','Inside kitchen'] : ['f',`Delivering · ${r.floor}`];
     return `<tr><td><b>${r.id}</b> · ${esc(r.name)}</td><td><span class="tk-sh ${r.shift==='E'?'ev':''}">${TQ_SHIFT[r.shift].h}</span></td><td><span class="tk-st ${s[0]}">${s[1]}</span></td>
-      <td class="hs"><div class="tk-rt">${r.duty ? r.route.map(x=>`<span>${x}</span>`).join('→') : '—'}</div></td><td style="white-space:nowrap">${r.duty?tqAgo(r.at):'—'}${r.duty&&r.src==='delivery'?' <small style="color:#7A8DA8">· tray</small>':''}</td></tr>`;
+      <td class="hs"><div class="tk-rt">${r.duty ? r.route.map(x=>`<span>${x}</span>`).join('→') : '—'}</div></td><td style="white-space:nowrap">${r.duty?tqAgo(r.at):'—'}${r.duty&&r.src==='delivery'?' <small style="color:#7A8DA8">· tray</small>':''}${r.duty&&r.src==='wifi'?' <small style="color:#2E86DE">· 📶 Wi-Fi</small>':''}</td></tr>`;
   }).join('');
   const nm = id => (R.find(r=>r.id===id)||{}).name || id;
-  $('tkLog').innerHTML = TRK.log.slice(0,14).map(e=>`<div><b>${fmtT(e.t)}</b><span>${e.id} · ${esc(nm(e.id))} ${e.f==='OFF' ? 'ended shift' : e.f==='B1' ? 'back in kitchen (B1)' + (e.on?' · on duty':'') : (e.src==='delivery'?'delivered a tray on ':'arrived on ') + e.f}</span></div>`).join('') || '<div>No check-ins yet</div>';
+  $('tkLog').innerHTML = TRK.log.slice(0,14).map(e=>`<div><b>${fmtT(e.t)}</b><span>${e.id} · ${esc(nm(e.id))} ${e.f==='OFF' ? 'ended shift' : e.f==='B1' ? 'back in kitchen (B1)' + (e.on?' · on duty':'') : (e.src==='delivery'?'delivered a tray on ':'arrived on ') + e.f}${e.ap?` <small style="color:#2E86DE">· 📶 ${e.ap}</small>`:''}</span></div>`).join('') || '<div>No check-ins yet</div>';
   $('tkLive').classList.toggle('on', tqLive);
 }
 function tqTick(){ // demo: other runners continue their 2-floor trolley runs
@@ -7232,6 +7260,40 @@ function tqTick(){ // demo: other runners continue their 2-floor trolley runs
   else if(r.plan && r.plan.length) tqMove(r, r.plan.shift(), 'qr');
   else tqMove(r, 'B1', 'qr');
   renderTrack();
+}
+/* --- Wi-Fi auto-tracking demo (Extreme APs → floor, no taps) --- */
+const WF = {on:false, id:'R01', t:[]};
+const WF_STEPS = [
+  {f:'B1', ap:'AP-B1-KITCHEN-01', app:'Start shift', h:'Ahmed starts his shift in the basement kitchen', d:'He taps Start shift once. His phone is on KH-Runners Wi-Fi · AP-B1-KITCHEN-01 → B1. Trolley loaded with 3 trays for 8F and 7F.'},
+  {f:'B1', ap:'AP-B1-LIFT-LOBBY', h:'Walks to the service lift', d:'Phone roams to the lift-lobby access point · still B1, no change on the map.', stay:true},
+  {f:'8F', ap:'AP-08F-LOBBY-02', h:'Steps out of the lift on 8F', d:'Phone joins AP-08F-LOBBY-02 → ExtremeCloud IQ reports 8F → the map moves him automatically. No tap, no QR.'},
+  {f:'8F', ap:'AP-08F-EAST-04', app:'Tray delivered · Room 808', h:'Delivers Room 805 and Room 808', d:'At the bedside he confirms each tray in the app (allowed because Wi-Fi already shows him on 8F). The patient tracker shows Delivered.', stay:true},
+  {f:'7F', ap:'AP-07F-LOBBY-01', h:'Takes the stairs down to 7F', d:'Phone joins AP-07F-LOBBY-01 → map moves him to 7F.'},
+  {f:'7F', ap:'AP-07F-WEST-03', app:'Tray delivered · Room 712', h:'Delivers Room 712', d:'Last tray on the trolley confirmed in the app.', stay:true},
+  {f:'B1', ap:'AP-B1-KITCHEN-01', h:'Back in the kitchen', d:'Phone rejoins AP-B1-KITCHEN-01 → B1 · trolley run complete, route resets for the next run.'},
+  {f:'B1', ap:'AP-B1-KITCHEN-01', app:'End shift', h:'Ends his shift', d:'He taps End shift · from now on Wi-Fi updates are ignored, his phone is no longer tracked.', end:true}
+];
+function wfFeed(html, cls){ const f = $('wfFeed'); if(!f) return; const d = document.createElement('div'); if(cls) d.className = cls; d.innerHTML = `<b>${fmtT(Date.now())}</b> · ${html}`; f.prepend(d); }
+function wfBan(i){ const s = WF_STEPS[i];
+  $('wfBan').innerHTML = `<div class="n">${i+1}</div><div><b>${s.h}</b><span>${s.d}</span></div><div class="dots">${WF_STEPS.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>`; }
+function wfDemo(){
+  if(WF.on) return; TRK || tqLoad();
+  const r = TRK.runners.find(x=>x.id===WF.id); if(!r) return;
+  WF.on = true; WF.live = tqLive; tqLive = false; WF.t.forEach(clearTimeout); WF.t = [];
+  r.duty = false; r.floor = 'B1'; r.route = ['B1']; tqSave();
+  $('wfBtn').disabled = true; $('wfBan').classList.remove('hidden'); $('wfCard').classList.remove('hidden'); $('wfFeed').innerHTML = '';
+  renderTrack(); scrollTo({top:0, behavior:'smooth'});
+  const STEP = 4200;
+  WF_STEPS.forEach((s,i)=>WF.t.push(setTimeout(()=>{
+    wfBan(i);
+    if(s.app) wfFeed(`runner.ahmed · app → <b>${s.app}</b>`, 'app');
+    if(s.end){ r.duty = false; r.at = Date.now(); TRK.log.unshift({t:r.at, id:r.id, f:'OFF', src:'app'}); tqSave(); renderTrack(); return; }
+    wfFeed(`runner.ahmed · connected <b>${s.ap}</b> → floor <b>${s.f}</b>${s.stay?' (same floor)':''}`);
+    r.ap = s.ap;
+    if(!s.stay || !r.duty) tqMove(r, s.f, 'wifi'); else { r.at = Date.now(); tqSave(); }
+    renderTrack();
+  }, 400 + i*STEP)));
+  WF.t.push(setTimeout(()=>{ WF.on = false; tqLive = WF.live; $('wfBtn').disabled = false; $('wfBtn').textContent = '↻ Replay Wi-Fi demo'; renderTrack(); toast('Wi-Fi demo finished'); }, 400 + WF_STEPS.length*STEP + 600));
 }
 function tqToggleLive(){ tqLive = !tqLive; renderTrack(); toast(tqLive ? 'Demo movement on' : 'Demo movement paused'); }
 
